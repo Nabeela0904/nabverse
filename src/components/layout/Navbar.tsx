@@ -38,17 +38,17 @@ export const Navbar: React.FC<{ isDark: boolean; toggleTheme: () => void }> = ({
             scrolled ? 'mt-2' : 'mt-4'
           }`}
         >
-          <div className="px-5 py-3 rounded-2xl bg-white/95 dark:bg-[#0B1F24]/95 border border-stone-200 dark:border-[#1B3B44] shadow-xl backdrop-blur-2xl flex items-center justify-between">
+          <div className="px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-2xl bg-white/95 dark:bg-[#0B1F24]/95 border border-stone-200 dark:border-[#1B3B44] shadow-xl backdrop-blur-2xl flex items-center justify-between gap-2">
             {/* Logo */}
-            <Link to="/" className="flex items-center gap-2.5 group" aria-label="NabVerse Homepage">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#4FD1C5] via-[#2DD4BF] to-[#F3E5C3] flex items-center justify-center shadow-[0_0_20px_rgba(79,209,197,0.4)] group-hover:scale-105 transition-transform duration-300">
-                <span className="text-[#061417] text-lg font-black tracking-wider font-heading">N</span>
+            <Link to="/" className="flex items-center gap-2 sm:gap-2.5 group min-w-0" aria-label="NabVerse Homepage">
+              <div className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl bg-gradient-to-tr from-[#4FD1C5] via-[#2DD4BF] to-[#F3E5C3] flex items-center justify-center shadow-[0_0_20px_rgba(79,209,197,0.4)] group-hover:scale-105 transition-transform duration-300">
+                <span className="text-[#061417] text-base sm:text-lg font-black tracking-wider font-heading">N</span>
               </div>
-              <div>
+              <div className="min-w-0">
                 <span className="font-extrabold text-sm md:text-base leading-none block tracking-wide text-[#0A1E22] dark:text-white font-heading">
                   NABVERSE
                 </span>
-                <span className="text-[8px] sm:text-[9px] font-black text-[#0F4C5C] dark:text-[#4FD1C5] uppercase tracking-[0.18em] leading-none block mt-0.5 font-heading">
+                <span className="text-[7px] sm:text-[9px] font-black text-[#0F4C5C] dark:text-[#4FD1C5] uppercase tracking-[0.14em] sm:tracking-[0.18em] leading-none block mt-0.5 font-heading truncate">
                   THINK BIGGER. BUILD BETTER.
                 </span>
               </div>

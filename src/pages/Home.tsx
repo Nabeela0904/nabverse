@@ -107,24 +107,24 @@ export const Home: React.FC = () => {
             </div>
 
             {/* Right HUD Floating Visual Cards */}
-            <div className="lg:col-span-5 relative h-[320px] sm:h-[380px] md:h-[420px] w-full max-w-[340px] sm:max-w-[420px] md:max-w-[450px] mx-auto flex items-center justify-center select-none overflow-hidden sm:overflow-visible">
+            <div className="lg:col-span-5 relative h-[340px] sm:h-[380px] md:h-[420px] w-full max-w-[320px] sm:max-w-[420px] md:max-w-[450px] mx-auto flex items-center justify-center select-none overflow-visible">
               <div className="absolute w-64 sm:w-80 h-64 sm:h-80 bg-gradient-to-tr from-[#4FD1C5]/30 via-[#E2C98A]/30 to-[#E89973]/20 opacity-40 blur-[70px] sm:blur-[90px] rounded-full pointer-events-none" />
 
               {/* Card 1 */}
-              <div className="absolute top-4 sm:top-6 right-0 w-52 sm:w-64 card bg-white dark:bg-[#102930] border border-stone-200 dark:border-[#1B3B44] shadow-2xl">
-                <div className="flex items-center justify-between mb-3 sm:mb-4">
-                  <span className="text-[9px] sm:text-[10px] font-black text-[#0F4C5C] dark:text-[#4FD1C5] uppercase tracking-widest font-heading">
+              <div className="absolute top-2 sm:top-6 right-0 w-44 sm:w-64 card bg-white dark:bg-[#102930] border border-stone-200 dark:border-[#1B3B44] shadow-2xl !p-3.5 sm:!p-6">
+                <div className="flex items-center justify-between gap-1 mb-2.5 sm:mb-4">
+                  <span className="text-[8px] sm:text-[10px] font-black text-[#0F4C5C] dark:text-[#4FD1C5] uppercase tracking-wider sm:tracking-widest font-heading">
                     Monthly Conversion
                   </span>
-                  <span className="text-[9px] sm:text-[10px] font-bold text-emerald-600 dark:text-[#34D399] bg-emerald-500/15 px-1.5 sm:px-2 py-0.5 rounded border border-emerald-500/40">
+                  <span className="text-[8px] sm:text-[10px] font-bold text-emerald-600 dark:text-[#34D399] bg-emerald-500/15 px-1.5 sm:px-2 py-0.5 rounded border border-emerald-500/40 shrink-0">
                     +42.3%
                   </span>
                 </div>
                 <div className="flex items-baseline gap-1.5 sm:gap-2 mb-2 sm:mb-3">
-                  <span className="text-xl sm:text-2xl font-black text-[#0A1E22] dark:text-white font-heading">$18,400</span>
+                  <span className="text-lg sm:text-2xl font-black text-[#0A1E22] dark:text-white font-heading">$18,400</span>
                   <span className="text-[9px] sm:text-[10px] text-[#4F686D] dark:text-[#94B0B3] font-bold">USD</span>
                 </div>
-                <div className="h-8 sm:h-10 flex items-end gap-1 sm:gap-1.5">
+                <div className="h-7 sm:h-10 flex items-end gap-1 sm:gap-1.5">
                   {[40, 55, 48, 65, 50, 75, 90].map((h, i) => (
                     <div
                       key={i}
@@ -136,16 +136,16 @@ export const Home: React.FC = () => {
               </div>
 
               {/* Card 2 */}
-              <div className="absolute bottom-4 sm:bottom-6 left-0 w-48 sm:w-60 card bg-white dark:bg-[#102930] border border-stone-200 dark:border-[#1B3B44] shadow-2xl">
+              <div className="absolute bottom-2 sm:bottom-6 left-0 w-44 sm:w-60 card bg-white dark:bg-[#102930] border border-stone-200 dark:border-[#1B3B44] shadow-2xl !p-3.5 sm:!p-6">
                 <div className="flex items-center gap-2.5 sm:gap-3">
-                  <div className="w-9 sm:w-11 h-9 sm:h-11 rounded-full border-2 border-emerald-500 dark:border-[#34D399] flex items-center justify-center text-xs font-black text-emerald-600 dark:text-[#34D399] bg-emerald-500/15 shadow-[0_0_15px_rgba(52,211,153,0.3)]">
+                  <div className="w-8 sm:w-11 h-8 sm:h-11 shrink-0 rounded-full border-2 border-emerald-500 dark:border-[#34D399] flex items-center justify-center text-[11px] sm:text-xs font-black text-emerald-600 dark:text-[#34D399] bg-emerald-500/15 shadow-[0_0_15px_rgba(52,211,153,0.3)]">
                     98
                   </div>
                   <div>
-                    <span className="text-xs font-black text-[#0A1E22] dark:text-white block leading-tight font-heading">
+                    <span className="text-[11px] sm:text-xs font-black text-[#0A1E22] dark:text-white block leading-tight font-heading">
                       Lighthouse Speed
                     </span>
-                    <span className="text-[8px] sm:text-[9px] font-extrabold text-[#0F4C5C] dark:text-[#4FD1C5] uppercase tracking-widest font-heading">
+                    <span className="text-[8px] sm:text-[9px] font-extrabold text-[#0F4C5C] dark:text-[#4FD1C5] uppercase tracking-wider sm:tracking-widest font-heading">
                       Next.js Web3 Engine
                     </span>
                   </div>
@@ -153,8 +153,8 @@ export const Home: React.FC = () => {
               </div>
 
               {/* Card 3 */}
-              <div className="absolute top-1/2 left-2 sm:left-6 -translate-y-1/2 w-40 sm:w-48 card bg-white dark:bg-[#102930] border border-stone-200 dark:border-[#1B3B44] flex items-center gap-2 sm:gap-2.5 shadow-2xl">
-                <div className="w-7 sm:w-8 h-7 sm:h-8 rounded-lg bg-[#E89973]/15 border border-[#E89973]/30 flex items-center justify-center text-[#B8522E] dark:text-[#E89973]">
+              <div className="absolute top-[46%] sm:top-1/2 left-0 sm:left-4 -translate-y-1/2 w-36 sm:w-48 card bg-white dark:bg-[#102930] border border-stone-200 dark:border-[#1B3B44] flex items-center gap-2 sm:gap-2.5 shadow-2xl !p-3 sm:!p-5">
+                <div className="w-7 sm:w-8 h-7 sm:h-8 shrink-0 rounded-lg bg-[#E89973]/15 border border-[#E89973]/30 flex items-center justify-center text-[#B8522E] dark:text-[#E89973]">
                   <TrendingUp className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </div>
                 <div>
@@ -333,7 +333,7 @@ export const Home: React.FC = () => {
                 className="card bg-white dark:bg-[#102930] border border-stone-200 dark:border-[#1B3B44] hover:border-[#0F4C5C] dark:hover:border-[#4FD1C5]/40 flex flex-col justify-between space-y-6 group"
               >
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="badge badge-primary">
                       {project.category}
                     </span>

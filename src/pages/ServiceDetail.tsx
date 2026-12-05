@@ -14,20 +14,20 @@ export const ServiceDetail: React.FC = () => {
   }
 
   return (
-    <div className="container-custom pb-24 space-y-20" style={{ paddingTop: '200px' }}>
+    <div className="container-custom pt-28 sm:pt-36 md:pt-44 pb-16 sm:pb-24 space-y-12 sm:space-y-20">
       {/* Back Button */}
       <Link to="/services" className="inline-flex items-center gap-1.5 text-xs font-black text-[#1D353A] dark:text-[#E3E8E6] hover:text-[#0F4C5C] dark:hover:text-[#4FD1C5] transition-colors">
         <ChevronLeft className="w-4 h-4" /> Back to All Services
       </Link>
 
       {/* SERVICE HERO */}
-      <div className="card bg-white dark:bg-[#102930] rounded-3xl p-8 sm:p-14 border border-stone-200 dark:border-[#1B3B44] relative overflow-hidden space-y-6">
+      <div className="card bg-white dark:bg-[#102930] rounded-3xl p-5 sm:p-10 md:p-14 border border-stone-200 dark:border-[#1B3B44] relative overflow-hidden space-y-6">
         <div className="max-w-3xl space-y-6">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-black bg-teal-500/15 text-[#0F4C5C] dark:text-[#4FD1C5] border border-[#0F4C5C]/40 dark:border-[#4FD1C5]/40 capitalize">
             <Sparkles className="w-3.5 h-3.5" /> {service.category.replace('-', ' ')} Service Blueprint
           </div>
 
-          <h1 className="text-4xl sm:text-6xl font-black text-[#0A1E22] dark:text-white font-heading leading-tight pt-2">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-[#0A1E22] dark:text-white font-heading leading-tight pt-2">
             {service.title}
           </h1>
 

@@ -12,7 +12,7 @@ export const BlogPost: React.FC = () => {
   }
 
   return (
-    <div className="container-custom max-w-4xl pb-24 space-y-12" style={{ paddingTop: '200px' }}>
+    <div className="container-custom max-w-4xl pt-28 sm:pt-36 md:pt-44 pb-16 sm:pb-24 space-y-8 sm:space-y-12">
       {/* Back Button */}
       <Link to="/blog" className="inline-flex items-center gap-1.5 text-xs font-black text-[#1D353A] dark:text-[#E3E8E6] hover:text-[#0F4C5C] dark:hover:text-[#4FD1C5] transition-colors">
         <ChevronLeft className="w-4 h-4" /> Back to Knowledge Hub

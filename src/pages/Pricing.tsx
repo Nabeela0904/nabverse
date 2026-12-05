@@ -8,14 +8,14 @@ export const Pricing: React.FC = () => {
   const { formatPrice, currency, setCurrency, detectedCountry } = useCurrency();
 
   return (
-    <div className="container-custom pb-32 space-y-16" style={{ paddingTop: '200px' }}>
+    <div className="container-custom pt-28 sm:pt-36 md:pt-44 pb-24 sm:pb-32 space-y-12 sm:space-y-16">
       {/* Header */}
       <div className="text-center space-y-4 max-w-3xl mx-auto">
         <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#0F4C5C]/40 dark:border-[#4FD1C5]/40 bg-teal-500/15 text-[#0F4C5C] dark:text-[#4FD1C5] text-xs font-extrabold uppercase tracking-widest backdrop-blur-md shadow-[0_0_15px_rgba(79,209,197,0.2)]">
           <span className="w-2 h-2 rounded-full bg-[#0F4C5C] dark:bg-[#4FD1C5] shadow-[0_0_8px_#4FD1C5]" />
           TRANSPARENT VALUE-BASED PRICING
         </span>
-        <h1 className="text-4xl sm:text-6xl font-black text-[#0A1E22] dark:text-white font-heading leading-tight pt-2">
+        <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-[#0A1E22] dark:text-white font-heading leading-tight pt-2">
           Predictable Fixed Investment. Zero Hidden Costs.
         </h1>
         <p className="text-base text-[#1D353A] dark:text-[#E3E8E6] font-semibold leading-relaxed pt-2">
@@ -58,7 +58,7 @@ export const Pricing: React.FC = () => {
             key={tier.id}
             className={`card bg-white dark:bg-[#102930] flex flex-col justify-between relative overflow-hidden transition-all duration-300 ${
               tier.popular
-                ? 'border-2 border-[#0F4C5C] dark:border-[#4FD1C5] shadow-[0_0_35px_rgba(79,209,197,0.25)] scale-105'
+                ? 'border-2 border-[#0F4C5C] dark:border-[#4FD1C5] shadow-[0_0_35px_rgba(79,209,197,0.25)] md:scale-105'
                 : 'border border-stone-200 dark:border-[#1B3B44]'
             }`}
           >

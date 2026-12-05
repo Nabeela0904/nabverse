@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 
 export const About: React.FC = () => {
   return (
-    <div className="container-custom pb-24 space-y-24" style={{ paddingTop: '200px' }}>
+    <div className="container-custom pt-28 sm:pt-36 md:pt-44 pb-16 sm:pb-24 space-y-14 sm:space-y-24">
       {/* HERO */}
       <div className="text-center space-y-5 max-w-3xl mx-auto">
         <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#0F4C5C]/40 dark:border-[#4FD1C5]/40 bg-teal-500/15 text-[#0F4C5C] dark:text-[#4FD1C5] text-xs font-extrabold uppercase tracking-widest backdrop-blur-md shadow-[0_0_15px_rgba(79,209,197,0.2)]">
@@ -13,7 +13,7 @@ export const About: React.FC = () => {
           OUR BRAND IDENTITY
         </span>
 
-        <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-[#0A1E22] dark:text-white font-heading leading-tight pt-3">
+        <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-[#0A1E22] dark:text-white font-heading leading-tight pt-3">
           Where Innovation Meets Digital Precision
         </h1>
 
@@ -143,7 +143,7 @@ export const About: React.FC = () => {
           <p className="text-xs text-[#4F686D] dark:text-[#94B0B3] font-semibold">Battle-tested tools and frameworks powering our digital applications.</p>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           {TECH_STACK_ITEMS.map((item) => (
             <div key={item.name} className="card bg-white dark:bg-[#102930] border border-stone-200 dark:border-[#1B3B44] p-4 flex items-center justify-between">
               <div>

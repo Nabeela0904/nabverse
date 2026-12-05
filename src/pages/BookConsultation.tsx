@@ -123,14 +123,14 @@ export const BookConsultation: React.FC = () => {
   };
 
   return (
-    <div className="container-custom pb-24 space-y-16" style={{ paddingTop: '200px' }}>
+    <div className="container-custom pt-28 sm:pt-36 md:pt-44 pb-16 sm:pb-24 space-y-10 sm:space-y-16">
       {/* Header */}
       <div className="text-center space-y-4 max-w-3xl mx-auto">
         <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#0F4C5C]/40 dark:border-[#4FD1C5]/40 bg-teal-500/15 text-[#0F4C5C] dark:text-[#4FD1C5] text-xs font-extrabold uppercase tracking-widest backdrop-blur-md shadow-[0_0_15px_rgba(79,209,197,0.2)]">
           <span className="w-2 h-2 rounded-full bg-[#0F4C5C] dark:bg-[#4FD1C5] shadow-[0_0_8px_#4FD1C5]" />
           EXECUTIVE STRATEGY SESSION
         </span>
-        <h1 className="text-4xl sm:text-6xl font-black text-[#0A1E22] dark:text-white font-heading leading-tight pt-2">
+        <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-[#0A1E22] dark:text-white font-heading leading-tight pt-2">
           Schedule Your 1-on-1 Scoping Call
         </h1>
         <p className="text-base text-[#1D353A] dark:text-[#E3E8E6] font-semibold leading-relaxed pt-2">
@@ -140,7 +140,7 @@ export const BookConsultation: React.FC = () => {
 
       <div className="max-w-4xl mx-auto">
         {booked ? (
-          <div className="card bg-white dark:bg-[#102930] p-8 sm:p-12 text-center border border-emerald-500/40 space-y-8 shadow-2xl">
+          <div className="card bg-white dark:bg-[#102930] p-5 sm:p-8 md:p-12 text-center border border-emerald-500/40 space-y-8 shadow-2xl">
             <div className="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-[#34D399] flex items-center justify-center mx-auto shadow-[0_0_20px_rgba(52,211,153,0.3)]">
               <CheckCircle2 className="w-10 h-10" />
             </div>
@@ -186,7 +186,7 @@ export const BookConsultation: React.FC = () => {
             </div>
           </div>
         ) : (
-          <div className="card bg-white dark:bg-[#102930] p-8 sm:p-12 border border-stone-200 dark:border-[#1B3B44] grid grid-cols-1 md:grid-cols-2 gap-10">
+          <div className="card bg-white dark:bg-[#102930] p-5 sm:p-8 md:p-12 border border-stone-200 dark:border-[#1B3B44] grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10">
             {/* Slot Picker */}
             <div className="space-y-6">
               <h3 className="text-xl font-black text-[#0A1E22] dark:text-white font-heading">1. Select Consultation Slot</h3>

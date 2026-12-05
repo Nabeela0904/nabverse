@@ -441,12 +441,42 @@ select option {
 }
 
 /* Global Live Aurora Silk Background */
+.live-bg-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  height: 100lvh;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}
+
 .live-aurora-orb {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(110px);
+  filter: blur(64px);
   will-change: transform;
   pointer-events: none;
+}
+
+@media (min-width: 640px) {
+  .live-aurora-orb {
+    filter: blur(110px);
+  }
+}
+
+@media (max-width: 639px) {
+  .hero-horizon-grid {
+    left: -35%;
+    right: -35%;
+    height: 58%;
+    background-size: 42px 42px;
+    transform: perspective(480px) rotateX(62deg) translateZ(0);
+  }
 }
 
 .live-aurora-orb-1 {
@@ -618,19 +648,28 @@ select option {
 /* WhatsApp Floating Button */
 .whatsapp-btn {
   position: fixed;
-  bottom: 6rem;
-  right: 1.5rem;
-  width: 3.5rem;
-  height: 3.5rem;
+  bottom: 5.25rem;
+  right: 1rem;
+  width: 3.125rem;
+  height: 3.125rem;
   background: #25D366;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
-  z-index: 100;
+  z-index: 45;
   cursor: pointer;
   transition: all 0.3s ease;
+}
+
+@media (min-width: 640px) {
+  .whatsapp-btn {
+    bottom: 6rem;
+    right: 1.5rem;
+    width: 3.5rem;
+    height: 3.5rem;
+  }
 }
 
 .whatsapp-btn:hover {

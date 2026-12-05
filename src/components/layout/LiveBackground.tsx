@@ -18,7 +18,7 @@ interface Particle {
 
 /**
  * Full-viewport ambient live background combining GPU-accelerated aurora silk waves
- * and an interactive HTML5 canvas constellation of Midnight Peacock & Champagne Pearl motes.
+ * and an interactive HTML5 canvas constellation optimized for desktop, tablet, and mobile phones.
  */
 export const LiveBackground: React.FC<LiveBackgroundProps> = ({ isDark }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -51,10 +51,11 @@ export const LiveBackground: React.FC<LiveBackgroundProps> = ({ isDark }) => {
           { r: 184, g: 82, b: 46 },   // Terracotta Copper
         ];
 
-    const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth;
-      height = window.innerHeight;
+    const applyCanvasSize = (nextW: number, nextH: number) => {
+      const isMobile = nextW < 640;
+      const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
+      width = nextW;
+      height = nextH;
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
@@ -62,20 +63,36 @@ export const LiveBackground: React.FC<LiveBackgroundProps> = ({ isDark }) => {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
-    resize();
+    applyCanvasSize(window.innerWidth, window.innerHeight);
 
-    const particleCount = width < 640 ? 28 : width < 1024 ? 44 : 64;
+    const particleCount = width < 640 ? 26 : width < 1024 ? 42 : 64;
     const particles: Particle[] = Array.from({ length: particleCount }, (_, idx) => ({
       x: Math.random() * width,
       y: Math.random() * height,
       vx: (Math.random() - 0.5) * 0.42,
       vy: -0.15 - Math.random() * 0.35,
-      radius: 1.2 + Math.random() * 2.2,
-      baseAlpha: isDark ? 0.25 + Math.random() * 0.45 : 0.18 + Math.random() * 0.28,
+      radius: 1.2 + Math.random() * 2.1,
+      baseAlpha: isDark ? 0.28 + Math.random() * 0.42 : 0.18 + Math.random() * 0.28,
       phase: Math.random() * Math.PI * 2,
       phaseSpeed: 0.015 + Math.random() * 0.02,
       colorIndex: idx % palette.length,
     }));
+
+    const handleResize = () => {
+      const nextW = window.innerWidth;
+      const nextH = window.innerHeight;
+      // Ignore minor mobile browser address-bar height jitters during vertical scroll
+      if (nextW === width && Math.abs(nextH - height) < 140) return;
+
+      const prevW = width || 1;
+      const prevH = height || 1;
+      applyCanvasSize(nextW, nextH);
+
+      for (const p of particles) {
+        p.x = (p.x / prevW) * nextW;
+        p.y = (p.y / prevH) * nextH;
+      }
+    };
 
     const handleMouseMove = (e: MouseEvent) => {
       pointerRef.current = { x: e.clientX, y: e.clientY, active: true };
@@ -85,14 +102,31 @@ export const LiveBackground: React.FC<LiveBackgroundProps> = ({ isDark }) => {
       pointerRef.current.active = false;
     };
 
-    window.addEventListener('resize', resize, { passive: true });
+    const handleTouch = (e: TouchEvent) => {
+      if (e.touches.length > 0) {
+        pointerRef.current = {
+          x: e.touches[0].clientX,
+          y: e.touches[0].clientY,
+          active: true,
+        };
+      }
+    };
+
+    const handleTouchEnd = () => {
+      pointerRef.current.active = false;
+    };
+
+    window.addEventListener('resize', handleResize, { passive: true });
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
     window.addEventListener('mouseleave', handleMouseLeave, { passive: true });
+    window.addEventListener('touchstart', handleTouch, { passive: true });
+    window.addEventListener('touchmove', handleTouch, { passive: true });
+    window.addEventListener('touchend', handleTouchEnd, { passive: true });
 
     const drawFrame = () => {
       ctx.clearRect(0, 0, width, height);
 
-      const maxLinkDist = width < 640 ? 105 : 145;
+      const maxLinkDist = width < 640 ? 96 : 145;
       const pointer = pointerRef.current;
 
       for (let i = 0; i < particles.length; i++) {
@@ -103,7 +137,6 @@ export const LiveBackground: React.FC<LiveBackgroundProps> = ({ isDark }) => {
           p.x += p.vx + Math.sin(p.phase) * 0.18;
           p.y += p.vy;
 
-          // Subtle cursor attraction / drift
           if (pointer.active) {
             const dx = pointer.x - p.x;
             const dy = pointer.y - p.y;
@@ -128,7 +161,7 @@ export const LiveBackground: React.FC<LiveBackgroundProps> = ({ isDark }) => {
 
         // Soft halo
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius * 2.8, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, p.radius * 2.6, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(${c.r}, ${c.g}, ${c.b}, ${alpha * 0.18})`;
         ctx.fill();
 
@@ -155,7 +188,7 @@ export const LiveBackground: React.FC<LiveBackgroundProps> = ({ isDark }) => {
           }
         }
 
-        // Interactive cursor link
+        // Interactive cursor / touch link
         if (pointer.active) {
           const dx = p.x - pointer.x;
           const dy = p.y - pointer.y;
@@ -174,26 +207,35 @@ export const LiveBackground: React.FC<LiveBackgroundProps> = ({ isDark }) => {
         }
       }
 
-      if (!prefersReducedMotion) {
+      if (!prefersReducedMotion && !document.hidden) {
         animationId = requestAnimationFrame(drawFrame);
       }
     };
 
+    const handleVisibilityChange = () => {
+      cancelAnimationFrame(animationId);
+      if (!document.hidden && !prefersReducedMotion) {
+        animationId = requestAnimationFrame(drawFrame);
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
     drawFrame();
 
     return () => {
       cancelAnimationFrame(animationId);
-      window.removeEventListener('resize', resize);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.removeEventListener('resize', handleResize);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mouseleave', handleMouseLeave);
+      window.removeEventListener('touchstart', handleTouch);
+      window.removeEventListener('touchmove', handleTouch);
+      window.removeEventListener('touchend', handleTouchEnd);
     };
   }, [isDark]);
 
   return (
-    <div
-      aria-hidden="true"
-      className="fixed inset-0 z-0 pointer-events-none overflow-hidden select-none"
-    >
+    <div aria-hidden="true" className="live-bg-layer select-none">
       {/* Flowing Aurora Mesh Orbs */}
       <div className="live-aurora-orb live-aurora-orb-1" />
       <div className="live-aurora-orb live-aurora-orb-2" />

@@ -108,7 +108,7 @@ export const AiAssistantModal: React.FC = () => {
       <button
         onClick={() => setIsOpen(true)}
         aria-label="Open Nab AI Executive Concierge"
-        className="fixed bottom-6 right-6 z-50 px-4 py-3.5 sm:px-5 sm:py-3.5 rounded-full bg-gradient-to-r from-[#4FD1C5] via-[#2DD4BF] to-[#F3E5C3] text-[#061417] shadow-2xl shadow-teal-500/40 hover:scale-105 transition-all flex items-center gap-2.5 font-extrabold text-sm border border-[#F3E5C3]/70 group"
+        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 px-3.5 py-3 sm:px-5 sm:py-3.5 rounded-full bg-gradient-to-r from-[#4FD1C5] via-[#2DD4BF] to-[#F3E5C3] text-[#061417] shadow-2xl shadow-teal-500/40 hover:scale-105 transition-all flex items-center gap-2 sm:gap-2.5 font-extrabold text-xs sm:text-sm border border-[#F3E5C3]/70 group"
       >
         <span className="relative flex items-center justify-center w-6 h-6 rounded-full bg-[#061417]/10">
           <NabAiIcon className="w-5 h-5 text-[#061417] group-hover:rotate-45 transition-transform duration-500" />

@@ -2,7 +2,7 @@ import React from 'react';
 
 export const PrivacyPolicy: React.FC = () => {
   return (
-    <div className="container-custom max-w-4xl pb-24 space-y-8" style={{ paddingTop: '200px' }}>
+    <div className="container-custom max-w-4xl pt-28 sm:pt-36 md:pt-44 pb-16 sm:pb-24 space-y-6 sm:space-y-8">
       <div className="space-y-4">
         <h1 className="text-4xl font-black text-[#0A1E22] dark:text-white font-heading">Privacy Policy</h1>
         <p className="text-xs text-[#4F686D] dark:text-[#94B0B3] font-bold">Last updated: August 2026</p>
