@@ -579,10 +579,47 @@ select option {
   100% { transform: translate3d(8%, 6%, 0) rotate(4deg); }
 }
 
+.tagline-bezel-outer {
+  clip-path: polygon(12px 0%, 100% 0%, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0% 100%, 0% 12px);
+}
+
+.tagline-bezel-inner {
+  clip-path: polygon(11px 0%, 100% 0%, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0% 100%, 0% 11px);
+}
+
+.tagline-plaque-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.tagline-plaque-sheen::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(243, 229, 195, 0.22) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  animation: plaqueSheen 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes plaqueSheen {
+  0%, 55% { left: -100%; }
+  100% { left: 160%; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .live-aurora-orb,
   .live-silk-wave,
-  .hero-horizon-grid {
+  .hero-horizon-grid,
+  .tagline-plaque-sheen::after {
     animation: none !important;
   }
 }

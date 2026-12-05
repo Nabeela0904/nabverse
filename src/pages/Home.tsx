@@ -59,10 +59,49 @@ export const Home: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center w-full">
             {/* Left Headline */}
             <div className="lg:col-span-7 space-y-6 sm:space-y-8 text-center lg:text-left">
-              <span className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full border border-[#0F4C5C]/40 dark:border-[#4FD1C5]/40 bg-teal-500/15 text-[#0F4C5C] dark:text-[#4FD1C5] text-[10px] sm:text-xs font-extrabold uppercase tracking-widest backdrop-blur-md shadow-[0_0_15px_rgba(79,209,197,0.2)]">
-                <span className="w-2 h-2 rounded-full bg-[#0F4C5C] dark:bg-[#4FD1C5] animate-pulse shadow-[0_0_8px_#4FD1C5]" />
-                THINK BIGGER. BUILD BETTER.
-              </span>
+              <div className="inline-block max-w-full drop-shadow-[0_10px_28px_rgba(79,209,197,0.22)]">
+                <div className="tagline-bezel-outer p-[1.5px] bg-gradient-to-r from-[#4FD1C5] via-[#F3E5C3] to-[#E89973]">
+                  <div className="tagline-bezel-inner tagline-plaque-sheen inline-flex items-center justify-center gap-2.5 sm:gap-3.5 px-4 py-2 sm:px-6 sm:py-2.5 bg-white/95 dark:bg-[#07181C]/95 backdrop-blur-xl">
+                    {/* Bespoke Geometric Twin-Chevron Crest (no star, no dot) */}
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      aria-hidden="true"
+                      className="w-4 h-4 sm:w-[18px] sm:h-[18px] shrink-0 text-[#0F4C5C] dark:text-[#4FD1C5]"
+                    >
+                      <path
+                        d="M3 16.5L12 7.5L21 16.5"
+                        stroke="currentColor"
+                        strokeWidth="2.1"
+                        strokeLinecap="square"
+                      />
+                      <path
+                        d="M7 20L12 15L17 20"
+                        stroke="#8B6B2E"
+                        className="dark:stroke-[#F3E5C3]"
+                        strokeWidth="2.1"
+                        strokeLinecap="square"
+                      />
+                      <path
+                        d="M9 5.5L12 2.5L15 5.5"
+                        stroke="#B8522E"
+                        className="dark:stroke-[#E89973]"
+                        strokeWidth="1.9"
+                        strokeLinecap="square"
+                      />
+                    </svg>
+
+                    <span className="inline-flex items-center gap-2 sm:gap-2.5 text-[10px] sm:text-xs font-black uppercase tracking-[0.16em] sm:tracking-[0.24em] font-heading">
+                      <span className="text-[#0A1E22] dark:text-[#F9F7F2]">THINK BIGGER</span>
+                      <span
+                        aria-hidden="true"
+                        className="w-[1px] h-3.5 bg-gradient-to-b from-transparent via-[#8B6B2E] dark:via-[#F3E5C3] to-transparent"
+                      />
+                      <span className="gradient-text">BUILD BETTER</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
 
               <div className="space-y-4 sm:space-y-6">
                 <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight text-[#0A1E22] dark:text-white leading-[1.1] font-heading">
