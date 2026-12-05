@@ -21,48 +21,75 @@ export const Home: React.FC = () => {
 
   return (
     <div className="w-full overflow-x-hidden">
-      {/* 1. CYBER HERO SECTION */}
-      <section className="relative flex flex-col justify-center items-center pt-28 sm:pt-36 md:pt-[140px] pb-16 sm:pb-24 overflow-hidden grid-bg">
-        {/* Ambient Neon Blobs */}
-        <div className="absolute top-1/4 left-1/10 w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] bg-[#00F2FE]/15 rounded-full blur-[100px] sm:blur-[140px] animate-pulse pointer-events-none" />
-        <div className="absolute bottom-1/4 right-1/10 w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] bg-[#8A2BE2]/20 rounded-full blur-[100px] sm:blur-[140px] pointer-events-none" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] sm:w-[700px] h-[400px] sm:h-[700px] bg-[#FF007F]/10 rounded-full blur-[120px] sm:blur-[160px] pointer-events-none" />
+      {/* 1. ARCHITECTURAL PERSPECTIVE HERO SECTION */}
+      <section className="relative flex flex-col justify-center items-center pt-28 sm:pt-36 md:pt-[140px] pb-16 sm:pb-24 overflow-hidden hero-perspective-stage">
+        {/* Diagonal Champagne & Sea-Glass Light Beams */}
+        <div
+          aria-hidden="true"
+          className="absolute -top-24 -left-24 w-[480px] sm:w-[760px] h-[520px] sm:h-[680px] hero-light-beam-left -rotate-12 blur-2xl pointer-events-none"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -top-16 -right-24 w-[440px] sm:w-[700px] h-[480px] sm:h-[640px] hero-light-beam-right rotate-12 blur-2xl pointer-events-none"
+        />
+
+        {/* Atmospheric Horizon Glow & Mist */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-[32%] h-[1px] opacity-80 pointer-events-none"
+          style={{
+            background: 'linear-gradient(90deg, transparent 0%, rgba(79, 209, 197, 0.45) 30%, rgba(243, 229, 195, 0.7) 50%, rgba(232, 153, 115, 0.4) 70%, transparent 100%)',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute left-1/2 -translate-x-1/2 bottom-[22%] w-[85%] max-w-4xl h-40 bg-gradient-to-r from-[#4FD1C5]/12 via-[#F3E5C3]/14 to-[#E89973]/10 rounded-full blur-[90px] pointer-events-none"
+        />
+
+        {/* 3D Perspective Floor Grid */}
+        <div aria-hidden="true" className="hero-horizon-grid" />
+
+        {/* Bottom Seamless Blend */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#F9F7F2]/40 dark:from-[#061417]/40 to-transparent pointer-events-none"
+        />
 
         <div className="container-custom relative z-10 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center w-full">
             {/* Left Headline */}
             <div className="lg:col-span-7 space-y-6 sm:space-y-8 text-center lg:text-left">
-              <span className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full border border-[#0284C7]/40 dark:border-[#00F2FE]/40 bg-cyan-500/15 text-[#0284C7] dark:text-[#00F2FE] text-[10px] sm:text-xs font-extrabold uppercase tracking-widest backdrop-blur-md shadow-[0_0_15px_rgba(0,242,254,0.2)]">
-                <span className="w-2 h-2 rounded-full bg-[#0284C7] dark:bg-[#00F2FE] animate-pulse shadow-[0_0_8px_#00F2FE]" />
+              <span className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full border border-[#0F4C5C]/40 dark:border-[#4FD1C5]/40 bg-teal-500/15 text-[#0F4C5C] dark:text-[#4FD1C5] text-[10px] sm:text-xs font-extrabold uppercase tracking-widest backdrop-blur-md shadow-[0_0_15px_rgba(79,209,197,0.2)]">
+                <span className="w-2 h-2 rounded-full bg-[#0F4C5C] dark:bg-[#4FD1C5] animate-pulse shadow-[0_0_8px_#4FD1C5]" />
                 THINK BIGGER. BUILD BETTER.
               </span>
 
               <div className="space-y-4 sm:space-y-6">
-                <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight text-slate-950 dark:text-white leading-[1.1] font-heading">
+                <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight text-[#0A1E22] dark:text-white leading-[1.1] font-heading">
                   Building Websites.{' '}
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00F2FE] via-[#8A2BE2] to-[#FF007F]">
+                  <span className="gradient-text">
                     Creating Insights.
                   </span>{' '}
                   Growing Businesses.
                 </h1>
 
-                <p className="text-sm sm:text-lg md:text-xl text-slate-800 dark:text-slate-200 font-semibold leading-relaxed max-w-[42rem] mx-auto lg:mx-0">
+                <p className="text-sm sm:text-lg md:text-xl text-[#1D353A] dark:text-[#E3E8E6] font-semibold leading-relaxed max-w-[42rem] mx-auto lg:mx-0">
                   We help startups, small businesses, healthcare clinics, restaurants, and growing enterprises establish an awarded digital presence with Next.js web3 architectures, Power BI dashboards, and AI automation.
                 </p>
               </div>
 
               {/* Checkpoints */}
-              <div className="flex flex-wrap justify-center lg:justify-start gap-x-4 sm:gap-x-6 gap-y-2.5 pt-1 text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200">
+              <div className="flex flex-wrap justify-center lg:justify-start gap-x-4 sm:gap-x-6 gap-y-2.5 pt-1 text-xs sm:text-sm font-bold text-[#1D353A] dark:text-[#E3E8E6]">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#0284C7] dark:text-[#00F2FE]" />
+                  <CheckCircle2 className="w-4 h-4 text-[#0F4C5C] dark:text-[#4FD1C5]" />
                   <span>95+ Lighthouse Score</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#0284C7] dark:text-[#00F2FE]" />
+                  <CheckCircle2 className="w-4 h-4 text-[#0F4C5C] dark:text-[#4FD1C5]" />
                   <span>Data-Driven ROI Metrics</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#0284C7] dark:text-[#00F2FE]" />
+                  <CheckCircle2 className="w-4 h-4 text-[#0F4C5C] dark:text-[#4FD1C5]" />
                   <span>100% Custom React Dev</span>
                 </div>
               </div>
@@ -81,27 +108,27 @@ export const Home: React.FC = () => {
 
             {/* Right HUD Floating Visual Cards */}
             <div className="lg:col-span-5 relative h-[320px] sm:h-[380px] md:h-[420px] w-full max-w-[340px] sm:max-w-[420px] md:max-w-[450px] mx-auto flex items-center justify-center select-none overflow-hidden sm:overflow-visible">
-              <div className="absolute w-64 sm:w-80 h-64 sm:h-80 bg-gradient-to-tr from-[#00F2FE]/30 via-[#8A2BE2]/30 to-[#FF007F]/20 opacity-40 blur-[70px] sm:blur-[90px] rounded-full pointer-events-none" />
+              <div className="absolute w-64 sm:w-80 h-64 sm:h-80 bg-gradient-to-tr from-[#4FD1C5]/30 via-[#E2C98A]/30 to-[#E89973]/20 opacity-40 blur-[70px] sm:blur-[90px] rounded-full pointer-events-none" />
 
               {/* Card 1 */}
-              <div className="absolute top-4 sm:top-6 right-0 w-52 sm:w-64 card bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 shadow-2xl">
+              <div className="absolute top-4 sm:top-6 right-0 w-52 sm:w-64 card bg-white dark:bg-[#102930] border border-stone-200 dark:border-[#1B3B44] shadow-2xl">
                 <div className="flex items-center justify-between mb-3 sm:mb-4">
-                  <span className="text-[9px] sm:text-[10px] font-black text-[#0284C7] dark:text-[#00F2FE] uppercase tracking-widest font-heading">
+                  <span className="text-[9px] sm:text-[10px] font-black text-[#0F4C5C] dark:text-[#4FD1C5] uppercase tracking-widest font-heading">
                     Monthly Conversion
                   </span>
-                  <span className="text-[9px] sm:text-[10px] font-bold text-emerald-600 dark:text-[#00FF87] bg-emerald-500/15 px-1.5 sm:px-2 py-0.5 rounded border border-emerald-500/40">
+                  <span className="text-[9px] sm:text-[10px] font-bold text-emerald-600 dark:text-[#34D399] bg-emerald-500/15 px-1.5 sm:px-2 py-0.5 rounded border border-emerald-500/40">
                     +42.3%
                   </span>
                 </div>
                 <div className="flex items-baseline gap-1.5 sm:gap-2 mb-2 sm:mb-3">
-                  <span className="text-xl sm:text-2xl font-black text-slate-950 dark:text-white font-heading">$18,400</span>
-                  <span className="text-[9px] sm:text-[10px] text-slate-600 dark:text-slate-400 font-bold">USD</span>
+                  <span className="text-xl sm:text-2xl font-black text-[#0A1E22] dark:text-white font-heading">$18,400</span>
+                  <span className="text-[9px] sm:text-[10px] text-[#4F686D] dark:text-[#94B0B3] font-bold">USD</span>
                 </div>
                 <div className="h-8 sm:h-10 flex items-end gap-1 sm:gap-1.5">
                   {[40, 55, 48, 65, 50, 75, 90].map((h, i) => (
                     <div
                       key={i}
-                      className="flex-grow bg-gradient-to-t from-[#00F2FE]/30 to-[#00F2FE] rounded-sm shadow-[0_0_8px_#00F2FE]"
+                      className="flex-grow bg-gradient-to-t from-[#4FD1C5]/30 to-[#4FD1C5] rounded-sm shadow-[0_0_8px_#4FD1C5]"
                       style={{ height: `${h}%` }}
                     />
                   ))}
@@ -109,16 +136,16 @@ export const Home: React.FC = () => {
               </div>
 
               {/* Card 2 */}
-              <div className="absolute bottom-4 sm:bottom-6 left-0 w-48 sm:w-60 card bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 shadow-2xl">
+              <div className="absolute bottom-4 sm:bottom-6 left-0 w-48 sm:w-60 card bg-white dark:bg-[#102930] border border-stone-200 dark:border-[#1B3B44] shadow-2xl">
                 <div className="flex items-center gap-2.5 sm:gap-3">
-                  <div className="w-9 sm:w-11 h-9 sm:h-11 rounded-full border-2 border-emerald-500 dark:border-[#00FF87] flex items-center justify-center text-xs font-black text-emerald-600 dark:text-[#00FF87] bg-emerald-500/15 shadow-[0_0_15px_rgba(0,255,135,0.3)]">
+                  <div className="w-9 sm:w-11 h-9 sm:h-11 rounded-full border-2 border-emerald-500 dark:border-[#34D399] flex items-center justify-center text-xs font-black text-emerald-600 dark:text-[#34D399] bg-emerald-500/15 shadow-[0_0_15px_rgba(52,211,153,0.3)]">
                     98
                   </div>
                   <div>
-                    <span className="text-xs font-black text-slate-950 dark:text-white block leading-tight font-heading">
+                    <span className="text-xs font-black text-[#0A1E22] dark:text-white block leading-tight font-heading">
                       Lighthouse Speed
                     </span>
-                    <span className="text-[8px] sm:text-[9px] font-extrabold text-[#0284C7] dark:text-[#00F2FE] uppercase tracking-widest font-heading">
+                    <span className="text-[8px] sm:text-[9px] font-extrabold text-[#0F4C5C] dark:text-[#4FD1C5] uppercase tracking-widest font-heading">
                       Next.js Web3 Engine
                     </span>
                   </div>
@@ -126,15 +153,15 @@ export const Home: React.FC = () => {
               </div>
 
               {/* Card 3 */}
-              <div className="absolute top-1/2 left-2 sm:left-6 -translate-y-1/2 w-40 sm:w-48 card bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 flex items-center gap-2 sm:gap-2.5 shadow-2xl">
-                <div className="w-7 sm:w-8 h-7 sm:h-8 rounded-lg bg-[#FF007F]/15 border border-[#FF007F]/30 flex items-center justify-center text-[#FF007F]">
+              <div className="absolute top-1/2 left-2 sm:left-6 -translate-y-1/2 w-40 sm:w-48 card bg-white dark:bg-[#102930] border border-stone-200 dark:border-[#1B3B44] flex items-center gap-2 sm:gap-2.5 shadow-2xl">
+                <div className="w-7 sm:w-8 h-7 sm:h-8 rounded-lg bg-[#E89973]/15 border border-[#E89973]/30 flex items-center justify-center text-[#B8522E] dark:text-[#E89973]">
                   <TrendingUp className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </div>
                 <div>
-                  <span className="text-[8px] sm:text-[9px] font-extrabold text-slate-600 dark:text-slate-400 uppercase tracking-wider block font-heading">
+                  <span className="text-[8px] sm:text-[9px] font-extrabold text-[#4F686D] dark:text-[#94B0B3] uppercase tracking-wider block font-heading">
                     ROI Rate
                   </span>
-                  <span className="text-xs sm:text-sm font-black text-slate-950 dark:text-white font-heading">
+                  <span className="text-xs sm:text-sm font-black text-[#0A1E22] dark:text-white font-heading">
                     3.5x Return
                   </span>
                 </div>
@@ -155,25 +182,25 @@ export const Home: React.FC = () => {
       <section id="interactive-tools" className="py-16 sm:py-24 md:py-28 relative">
         <div className="container-custom">
           <div className="text-center space-y-3 sm:space-y-4 max-w-3xl mx-auto mb-10 sm:mb-16">
-            <span className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full border border-[#0284C7]/40 dark:border-[#00F2FE]/40 bg-cyan-500/15 text-[#0284C7] dark:text-[#00F2FE] text-[10px] sm:text-xs font-extrabold uppercase tracking-widest backdrop-blur-md shadow-[0_0_15px_rgba(0,242,254,0.2)]">
-              <span className="w-2 h-2 rounded-full bg-[#0284C7] dark:bg-[#00F2FE] shadow-[0_0_8px_#00F2FE]" />
+            <span className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full border border-[#0F4C5C]/40 dark:border-[#4FD1C5]/40 bg-teal-500/15 text-[#0F4C5C] dark:text-[#4FD1C5] text-[10px] sm:text-xs font-extrabold uppercase tracking-widest backdrop-blur-md shadow-[0_0_15px_rgba(79,209,197,0.2)]">
+              <span className="w-2 h-2 rounded-full bg-[#0F4C5C] dark:bg-[#4FD1C5] shadow-[0_0_8px_#4FD1C5]" />
               VALUE-FIRST INTERACTIVE SUITE
             </span>
 
-            <h2 className="text-2xl sm:text-4xl md:text-5xl font-black text-slate-950 dark:text-white font-heading">
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-black text-[#0A1E22] dark:text-white font-heading">
               Instant Pricing & ROI Intelligence Tools
             </h2>
-            <p className="text-xs sm:text-sm text-slate-800 dark:text-slate-200 font-semibold max-w-2xl mx-auto">
+            <p className="text-xs sm:text-sm text-[#1D353A] dark:text-[#E3E8E6] font-semibold max-w-2xl mx-auto">
               Calculate exact investment specs, simulate business intelligence dashboards, and estimate revenue growth before spending a single dollar.
             </p>
 
             {/* Tool Tab Controls */}
             <div className="flex justify-center pt-4 sm:pt-6">
-              <div className="inline-flex flex-col sm:flex-row bg-slate-100 dark:bg-[#0A0F1D] p-1.5 rounded-2xl border border-slate-200 dark:border-slate-800 gap-1.5 shadow-lg w-full sm:w-auto">
+              <div className="inline-flex flex-col sm:flex-row bg-stone-100 dark:bg-[#0B1F24] p-1.5 rounded-2xl border border-stone-200 dark:border-[#1B3B44] gap-1.5 shadow-lg w-full sm:w-auto">
                 <button
                   onClick={() => setActiveToolTab('calculator')}
                   className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs font-black transition-all ${
-                    activeToolTab === 'calculator' ? 'bg-[#0284C7] dark:bg-[#00F2FE] text-white dark:text-slate-950 shadow-[0_0_15px_rgba(0,242,254,0.4)]' : 'text-slate-800 dark:text-slate-200 hover:text-[#0284C7] dark:hover:text-white'
+                    activeToolTab === 'calculator' ? 'bg-[#0F4C5C] dark:bg-[#4FD1C5] text-white dark:text-[#061417] shadow-[0_0_15px_rgba(79,209,197,0.4)]' : 'text-[#1D353A] dark:text-[#E3E8E6] hover:text-[#0F4C5C] dark:hover:text-white'
                   }`}
                 >
                   Website Cost Calculator
@@ -181,7 +208,7 @@ export const Home: React.FC = () => {
                 <button
                   onClick={() => setActiveToolTab('bi-demo')}
                   className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs font-black transition-all ${
-                    activeToolTab === 'bi-demo' ? 'bg-[#6D28D9] dark:bg-[#8A2BE2] text-white shadow-[0_0_15px_rgba(138,43,226,0.4)]' : 'text-slate-800 dark:text-slate-200 hover:text-[#6D28D9] dark:hover:text-white'
+                    activeToolTab === 'bi-demo' ? 'bg-[#8B6B2E] dark:bg-[#E2C98A] text-white dark:text-[#061417] shadow-[0_0_15px_rgba(243,229,195,0.4)]' : 'text-[#1D353A] dark:text-[#E3E8E6] hover:text-[#8B6B2E] dark:hover:text-white'
                   }`}
                 >
                   Live BI Sandbox Demo
@@ -189,7 +216,7 @@ export const Home: React.FC = () => {
                 <button
                   onClick={() => setActiveToolTab('roi')}
                   className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs font-black transition-all ${
-                    activeToolTab === 'roi' ? 'bg-emerald-600 dark:bg-[#00FF87] text-white dark:text-slate-950 shadow-[0_0_15px_rgba(0,255,135,0.4)]' : 'text-slate-800 dark:text-slate-200 hover:text-emerald-600 dark:hover:text-white'
+                    activeToolTab === 'roi' ? 'bg-emerald-600 dark:bg-[#34D399] text-white dark:text-[#061417] shadow-[0_0_15px_rgba(52,211,153,0.4)]' : 'text-[#1D353A] dark:text-[#E3E8E6] hover:text-emerald-600 dark:hover:text-white'
                   }`}
                 >
                   ROI Growth Estimator
@@ -211,19 +238,19 @@ export const Home: React.FC = () => {
         <div className="container-custom">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-10 sm:mb-16">
             <div className="space-y-3 sm:space-y-4">
-              <span className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full border border-purple-500/40 bg-purple-500/15 text-[#6D28D9] dark:text-[#C084FC] text-[10px] sm:text-xs font-extrabold uppercase tracking-widest backdrop-blur-md shadow-[0_0_15px_rgba(138,43,226,0.2)]">
-                <span className="w-2 h-2 rounded-full bg-[#6D28D9] dark:bg-[#C084FC] shadow-[0_0_8px_#8A2BE2]" />
+              <span className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full border border-teal-500/40 bg-teal-500/15 text-[#8B6B2E] dark:text-[#F3E5C3] text-[10px] sm:text-xs font-extrabold uppercase tracking-widest backdrop-blur-md shadow-[0_0_15px_rgba(243,229,195,0.2)]">
+                <span className="w-2 h-2 rounded-full bg-[#8B6B2E] dark:bg-[#F3E5C3] shadow-[0_0_8px_#E2C98A]" />
                 FULL STACK CAPABILITIES
               </span>
 
-              <h2 className="text-2xl sm:text-4xl md:text-5xl font-black text-slate-950 dark:text-white font-heading">
+              <h2 className="text-2xl sm:text-4xl md:text-5xl font-black text-[#0A1E22] dark:text-white font-heading">
                 Specialized Digital Practices
               </h2>
             </div>
 
             <Link
               to="/services"
-              className="text-xs sm:text-sm font-extrabold text-[#0284C7] dark:text-[#00F2FE] hover:underline flex items-center gap-1.5 shrink-0"
+              className="text-xs sm:text-sm font-extrabold text-[#0F4C5C] dark:text-[#4FD1C5] hover:underline flex items-center gap-1.5 shrink-0"
             >
               <span>View All 18 Service Pages</span>
               <ArrowRight className="w-4 h-4" />
@@ -234,28 +261,28 @@ export const Home: React.FC = () => {
             {featuredServices.map((service) => (
               <div
                 key={service.id}
-                className="card bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 hover:border-[#0284C7] dark:hover:border-[#00F2FE]/40 flex flex-col justify-between group"
+                className="card bg-white dark:bg-[#102930] border border-stone-200 dark:border-[#1B3B44] hover:border-[#0F4C5C] dark:hover:border-[#4FD1C5]/40 flex flex-col justify-between group"
               >
                 <div>
                   <div className="flex items-center justify-between mb-6">
-                    <div className="p-3 rounded-2xl bg-slate-100 dark:bg-[#0A0F1D] border border-slate-200 dark:border-slate-800 text-[#0284C7] dark:text-[#00F2FE] group-hover:scale-110 transition-transform">
+                    <div className="p-3 rounded-2xl bg-stone-100 dark:bg-[#0B1F24] border border-stone-200 dark:border-[#1B3B44] text-[#0F4C5C] dark:text-[#4FD1C5] group-hover:scale-110 transition-transform">
                       <Code className="w-6 h-6" />
                     </div>
-                    <span className="text-xs font-bold text-slate-600 dark:text-slate-400">Starting from <span className="text-slate-950 dark:text-white font-heading font-black text-sm">{formatPrice(service.priceStarting)}</span></span>
+                    <span className="text-xs font-bold text-[#4F686D] dark:text-[#94B0B3]">Starting from <span className="text-[#0A1E22] dark:text-white font-heading font-black text-sm">{formatPrice(service.priceStarting)}</span></span>
                   </div>
 
-                  <h3 className="text-xl font-black text-slate-950 dark:text-white font-heading mb-3 group-hover:text-[#0284C7] dark:group-hover:text-[#00F2FE] transition-colors">
+                  <h3 className="text-xl font-black text-[#0A1E22] dark:text-white font-heading mb-3 group-hover:text-[#0F4C5C] dark:group-hover:text-[#4FD1C5] transition-colors">
                     {service.title}
                   </h3>
-                  <p className="text-xs text-slate-800 dark:text-slate-200 leading-relaxed mb-6 font-semibold">
+                  <p className="text-xs text-[#1D353A] dark:text-[#E3E8E6] leading-relaxed mb-6 font-semibold">
                     {service.shortDesc}
                   </p>
                 </div>
 
-                <div className="space-y-4 pt-4 border-t border-slate-200 dark:border-slate-800">
+                <div className="space-y-4 pt-4 border-t border-stone-200 dark:border-[#1B3B44]">
                   <div className="flex flex-wrap gap-1.5">
                     {service.techStack.map((tech) => (
-                      <span key={tech} className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 dark:bg-[#0A0F1D] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800">
+                      <span key={tech} className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-stone-100 dark:bg-[#0B1F24] text-[#1D353A] dark:text-[#E3E8E6] border border-stone-200 dark:border-[#1B3B44]">
                         {tech}
                       </span>
                     ))}
@@ -263,10 +290,10 @@ export const Home: React.FC = () => {
 
                   <Link
                     to={`/services/${service.slug}`}
-                    className="w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-[#0A0F1D] hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-950 dark:text-white text-xs font-bold transition-all flex items-center justify-between border border-slate-200 dark:border-slate-800"
+                    className="w-full py-2.5 px-4 rounded-xl bg-stone-100 dark:bg-[#0B1F24] hover:bg-stone-200 dark:hover:bg-[#16363F] text-[#0A1E22] dark:text-white text-xs font-bold transition-all flex items-center justify-between border border-stone-200 dark:border-[#1B3B44]"
                   >
                     <span>Explore Service Blueprint</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#0284C7] dark:text-[#00F2FE] group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#0F4C5C] dark:text-[#4FD1C5] group-hover:translate-x-1 transition-transform" />
                   </Link>
                 </div>
               </div>
@@ -280,19 +307,19 @@ export const Home: React.FC = () => {
         <div className="container-custom">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-10 sm:mb-16">
             <div className="space-y-3 sm:space-y-4">
-              <span className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full border border-[#FF007F]/40 bg-[#FF007F]/15 text-[#BE185D] dark:text-[#FF77BC] text-[10px] sm:text-xs font-extrabold uppercase tracking-widest backdrop-blur-md shadow-[0_0_15px_rgba(255,0,127,0.2)]">
-                <span className="w-2 h-2 rounded-full bg-[#FF007F] shadow-[0_0_8px_#FF007F]" />
+              <span className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full border border-[#E89973]/40 bg-[#E89973]/15 text-[#B8522E] dark:text-[#F5B89A] text-[10px] sm:text-xs font-extrabold uppercase tracking-widest backdrop-blur-md shadow-[0_0_15px_rgba(232,153,115,0.2)]">
+                <span className="w-2 h-2 rounded-full bg-[#E89973] shadow-[0_0_8px_#E89973]" />
                 PROVEN TRACK RECORD
               </span>
 
-              <h2 className="text-2xl sm:text-4xl md:text-5xl font-black text-slate-950 dark:text-white font-heading">
+              <h2 className="text-2xl sm:text-4xl md:text-5xl font-black text-[#0A1E22] dark:text-white font-heading">
                 Client Success Outcomes
               </h2>
             </div>
 
             <Link
               to="/portfolio"
-              className="text-xs sm:text-sm font-extrabold text-[#0284C7] dark:text-[#00F2FE] hover:underline flex items-center gap-1.5 shrink-0"
+              className="text-xs sm:text-sm font-extrabold text-[#0F4C5C] dark:text-[#4FD1C5] hover:underline flex items-center gap-1.5 shrink-0"
             >
               <span>Explore All {PORTFOLIO_PROJECTS.length} Case Studies</span>
               <ArrowRight className="w-4 h-4" />
@@ -303,35 +330,35 @@ export const Home: React.FC = () => {
             {featuredProjects.map((project) => (
               <div
                 key={project.id}
-                className="card bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 hover:border-[#0284C7] dark:hover:border-[#00F2FE]/40 flex flex-col justify-between space-y-6 group"
+                className="card bg-white dark:bg-[#102930] border border-stone-200 dark:border-[#1B3B44] hover:border-[#0F4C5C] dark:hover:border-[#4FD1C5]/40 flex flex-col justify-between space-y-6 group"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <span className="badge badge-primary">
                       {project.category}
                     </span>
-                    <span className="text-xs font-bold text-slate-600 dark:text-slate-400">{project.industry}</span>
+                    <span className="text-xs font-bold text-[#4F686D] dark:text-[#94B0B3]">{project.industry}</span>
                   </div>
 
-                  <h3 className="text-xl sm:text-2xl font-black text-slate-950 dark:text-white font-heading group-hover:text-[#0284C7] dark:group-hover:text-[#00F2FE] transition-colors">{project.title}</h3>
-                  <p className="text-xs text-slate-800 dark:text-slate-200 leading-relaxed font-semibold">{project.shortDesc}</p>
+                  <h3 className="text-xl sm:text-2xl font-black text-[#0A1E22] dark:text-white font-heading group-hover:text-[#0F4C5C] dark:group-hover:text-[#4FD1C5] transition-colors">{project.title}</h3>
+                  <p className="text-xs text-[#1D353A] dark:text-[#E3E8E6] leading-relaxed font-semibold">{project.shortDesc}</p>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3 p-4 rounded-2xl bg-slate-100 dark:bg-[#0A0F1D] border border-slate-200 dark:border-slate-800">
+                <div className="grid grid-cols-2 gap-3 p-4 rounded-2xl bg-stone-100 dark:bg-[#0B1F24] border border-stone-200 dark:border-[#1B3B44]">
                   {project.metrics.slice(0, 2).map((m, idx) => (
                     <div key={idx}>
-                      <span className="text-xl sm:text-2xl font-black text-[#0284C7] dark:text-[#00F2FE] font-heading block">{m.value}</span>
-                      <span className="text-[10px] sm:text-[11px] text-slate-600 dark:text-slate-400 block font-bold">{m.label}</span>
+                      <span className="text-xl sm:text-2xl font-black text-[#0F4C5C] dark:text-[#4FD1C5] font-heading block">{m.value}</span>
+                      <span className="text-[10px] sm:text-[11px] text-[#4F686D] dark:text-[#94B0B3] block font-bold">{m.label}</span>
                     </div>
                   ))}
                 </div>
 
                 <Link
                   to={`/portfolio/${project.slug}`}
-                  className="w-full py-3 px-4 rounded-xl bg-slate-100 dark:bg-[#0A0F1D] hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-950 dark:text-white text-xs font-bold transition-all flex items-center justify-between border border-slate-200 dark:border-slate-800"
+                  className="w-full py-3 px-4 rounded-xl bg-stone-100 dark:bg-[#0B1F24] hover:bg-stone-200 dark:hover:bg-[#16363F] text-[#0A1E22] dark:text-white text-xs font-bold transition-all flex items-center justify-between border border-stone-200 dark:border-[#1B3B44]"
                 >
                   <span>Read Full Case Study</span>
-                  <ArrowRight className="w-4 h-4 text-[#0284C7] dark:text-[#00F2FE]" />
+                  <ArrowRight className="w-4 h-4 text-[#0F4C5C] dark:text-[#4FD1C5]" />
                 </Link>
               </div>
             ))}
@@ -343,12 +370,12 @@ export const Home: React.FC = () => {
       <section className="py-16 sm:py-24 md:py-28 relative">
         <div className="container-custom">
           <div className="text-center space-y-3 sm:space-y-4 max-w-3xl mx-auto mb-10 sm:mb-16">
-            <span className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full border border-[#0284C7]/40 dark:border-[#00F2FE]/40 bg-cyan-500/15 text-[#0284C7] dark:text-[#00F2FE] text-[10px] sm:text-xs font-extrabold uppercase tracking-widest backdrop-blur-md shadow-[0_0_15px_rgba(0,242,254,0.2)]">
-              <span className="w-2 h-2 rounded-full bg-[#0284C7] dark:bg-[#00F2FE] shadow-[0_0_8px_#00F2FE]" />
+            <span className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full border border-[#0F4C5C]/40 dark:border-[#4FD1C5]/40 bg-teal-500/15 text-[#0F4C5C] dark:text-[#4FD1C5] text-[10px] sm:text-xs font-extrabold uppercase tracking-widest backdrop-blur-md shadow-[0_0_15px_rgba(79,209,197,0.2)]">
+              <span className="w-2 h-2 rounded-full bg-[#0F4C5C] dark:bg-[#4FD1C5] shadow-[0_0_8px_#4FD1C5]" />
               OUR AGILE PROCESS
             </span>
 
-            <h2 className="text-2xl sm:text-4xl md:text-5xl font-black text-slate-950 dark:text-white font-heading">
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-black text-[#0A1E22] dark:text-white font-heading">
               From Discovery to 95+ Speed Deployment
             </h2>
           </div>
@@ -360,10 +387,10 @@ export const Home: React.FC = () => {
               { step: '03', title: 'Next.js & BI Build', desc: 'TypeScript code, Power BI DAX modeling, and automated backend APIs.' },
               { step: '04', title: 'Launch & Growth', desc: '95+ speed score deployment, analytics tracking, and continuous scaling.' }
             ].map((item, idx) => (
-              <div key={idx} className="card bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 hover:border-[#0284C7] dark:hover:border-[#00F2FE]/40 space-y-3">
-                <span className="text-3xl sm:text-4xl font-black text-[#0284C7] dark:text-[#00F2FE] font-heading block">{item.step}</span>
-                <h4 className="text-base sm:text-lg font-black text-slate-950 dark:text-white font-heading">{item.title}</h4>
-                <p className="text-xs text-slate-800 dark:text-slate-200 leading-relaxed font-semibold">{item.desc}</p>
+              <div key={idx} className="card bg-white dark:bg-[#102930] border border-stone-200 dark:border-[#1B3B44] hover:border-[#0F4C5C] dark:hover:border-[#4FD1C5]/40 space-y-3">
+                <span className="text-3xl sm:text-4xl font-black text-[#0F4C5C] dark:text-[#4FD1C5] font-heading block">{item.step}</span>
+                <h4 className="text-base sm:text-lg font-black text-[#0A1E22] dark:text-white font-heading">{item.title}</h4>
+                <p className="text-xs text-[#1D353A] dark:text-[#E3E8E6] leading-relaxed font-semibold">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -374,16 +401,16 @@ export const Home: React.FC = () => {
       <section className="py-16 sm:py-24 relative">
         <div className="container-custom">
           <div className="text-center space-y-3 sm:space-y-4 max-w-3xl mx-auto mb-10 sm:mb-16">
-            <h2 className="text-2xl sm:text-4xl font-black text-slate-950 dark:text-white font-heading">
+            <h2 className="text-2xl sm:text-4xl font-black text-[#0A1E22] dark:text-white font-heading">
               Built for High-Growth Verticals
             </h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {INDUSTRIES_SERVED.map((ind) => (
-              <div key={ind.name} className="card bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 hover:border-[#0284C7] dark:hover:border-[#00F2FE]/40">
-                <h4 className="text-base sm:text-lg font-black text-slate-950 dark:text-white font-heading mb-2">{ind.name}</h4>
-                <p className="text-xs text-slate-800 dark:text-slate-200 leading-relaxed font-semibold">{ind.desc}</p>
+              <div key={ind.name} className="card bg-white dark:bg-[#102930] border border-stone-200 dark:border-[#1B3B44] hover:border-[#0F4C5C] dark:hover:border-[#4FD1C5]/40">
+                <h4 className="text-base sm:text-lg font-black text-[#0A1E22] dark:text-white font-heading mb-2">{ind.name}</h4>
+                <p className="text-xs text-[#1D353A] dark:text-[#E3E8E6] leading-relaxed font-semibold">{ind.desc}</p>
               </div>
             ))}
           </div>
@@ -394,12 +421,12 @@ export const Home: React.FC = () => {
       <section className="py-16 sm:py-24 md:py-28 relative">
         <div className="container-custom">
           <div className="text-center space-y-3 sm:space-y-4 max-w-3xl mx-auto mb-10 sm:mb-16">
-            <span className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full border border-purple-500/40 bg-purple-500/15 text-[#6D28D9] dark:text-[#C084FC] text-[10px] sm:text-xs font-extrabold uppercase tracking-widest backdrop-blur-md shadow-[0_0_15px_rgba(138,43,226,0.2)]">
-              <span className="w-2 h-2 rounded-full bg-[#6D28D9] dark:bg-[#C084FC] shadow-[0_0_8px_#8A2BE2]" />
+            <span className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full border border-teal-500/40 bg-teal-500/15 text-[#8B6B2E] dark:text-[#F3E5C3] text-[10px] sm:text-xs font-extrabold uppercase tracking-widest backdrop-blur-md shadow-[0_0_15px_rgba(243,229,195,0.2)]">
+              <span className="w-2 h-2 rounded-full bg-[#8B6B2E] dark:bg-[#F3E5C3] shadow-[0_0_8px_#E2C98A]" />
               CLIENT FEEDBACK
             </span>
 
-            <h2 className="text-2xl sm:text-4xl md:text-5xl font-black text-slate-950 dark:text-white font-heading">
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-black text-[#0A1E22] dark:text-white font-heading">
               What Founders & Executives Say
             </h2>
           </div>
@@ -412,23 +439,23 @@ export const Home: React.FC = () => {
       <section className="py-16 sm:py-24 relative">
         <div className="container-custom max-w-4xl">
           <div className="text-center space-y-3 sm:space-y-4 max-w-3xl mx-auto mb-10 sm:mb-16">
-            <h2 className="text-2xl sm:text-4xl font-black text-slate-950 dark:text-white font-heading">
+            <h2 className="text-2xl sm:text-4xl font-black text-[#0A1E22] dark:text-white font-heading">
               Frequently Asked Questions
             </h2>
           </div>
 
           <div className="space-y-3 sm:space-y-4">
             {FAQ_ITEMS.map((faq, idx) => (
-              <div key={idx} className="card bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 overflow-hidden !p-0">
+              <div key={idx} className="card bg-white dark:bg-[#102930] border border-stone-200 dark:border-[#1B3B44] overflow-hidden !p-0">
                 <button
                   onClick={() => setActiveFaq(activeFaq === idx ? null : idx)}
-                  className="w-full p-4 sm:p-6 text-left flex items-center justify-between font-black text-slate-950 dark:text-white text-xs sm:text-sm font-heading"
+                  className="w-full p-4 sm:p-6 text-left flex items-center justify-between font-black text-[#0A1E22] dark:text-white text-xs sm:text-sm font-heading"
                 >
                   <span className="pr-4">{faq.question}</span>
-                  <ChevronDown className={`w-4 h-4 text-[#0284C7] dark:text-[#00F2FE] shrink-0 transition-transform ${activeFaq === idx ? 'rotate-180' : ''}`} />
+                  <ChevronDown className={`w-4 h-4 text-[#0F4C5C] dark:text-[#4FD1C5] shrink-0 transition-transform ${activeFaq === idx ? 'rotate-180' : ''}`} />
                 </button>
                 {activeFaq === idx && (
-                  <div className="px-4 sm:px-6 pb-4 sm:pb-6 text-xs text-slate-800 dark:text-slate-200 leading-relaxed border-t border-slate-200 dark:border-slate-800/60 pt-4 font-semibold">
+                  <div className="px-4 sm:px-6 pb-4 sm:pb-6 text-xs text-[#1D353A] dark:text-[#E3E8E6] leading-relaxed border-t border-stone-200 dark:border-[#1B3B44]/60 pt-4 font-semibold">
                     {faq.answer}
                   </div>
                 )}
@@ -441,13 +468,13 @@ export const Home: React.FC = () => {
       {/* 10. FINAL LEAD GEN CTA BANNER */}
       <section className="py-16 sm:py-20 relative">
         <div className="container-custom">
-          <div className="card bg-white dark:bg-[#0F172A] p-8 sm:p-16 border border-slate-200 dark:border-slate-800 text-center relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-64 sm:w-96 h-64 sm:h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="card bg-white dark:bg-[#102930] p-8 sm:p-16 border border-stone-200 dark:border-[#1B3B44] text-center relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-64 sm:w-96 h-64 sm:h-96 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
 
-            <h2 className="text-2xl sm:text-4xl md:text-5xl font-black text-slate-950 dark:text-white font-heading mb-4 max-w-3xl mx-auto">
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-black text-[#0A1E22] dark:text-white font-heading mb-4 max-w-3xl mx-auto">
               Ready to Build Your Enterprise Digital Asset?
             </h2>
-            <p className="text-xs sm:text-sm text-slate-800 dark:text-slate-200 font-semibold mb-8 max-w-2xl mx-auto">
+            <p className="text-xs sm:text-sm text-[#1D353A] dark:text-[#E3E8E6] font-semibold mb-8 max-w-2xl mx-auto">
               Schedule an executive scoping call with Nabeela. We will audit your current site, review data sources, and provide a fixed quote estimate.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">

@@ -52,7 +52,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       role: 'Bride & Groom',
       company: 'Royal Digital Invitation'
     },
-    imageAccent: 'from-amber-500/25 via-pink-500/20 to-purple-600/25',
+    imageAccent: 'from-amber-500/25 via-orange-500/20 to-amber-700/25',
     liveUrl: 'https://shoaibandzeenathziyafatnama.netlify.app/'
   },
   {
@@ -148,7 +148,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       role: 'Bride & Groom',
       company: 'Wedding Celebration'
     },
-    imageAccent: 'from-pink-500/25 via-purple-500/20 to-amber-600/25',
+    imageAccent: 'from-orange-500/25 via-amber-500/20 to-amber-600/25',
     liveUrl: 'https://suhelandnasreenweddinginvitation.netlify.app/'
   },
   {
@@ -180,7 +180,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       role: 'Project Lead',
       company: 'Digital Media Client'
     },
-    imageAccent: 'from-cyan-500/25 via-purple-500/20 to-pink-600/25',
+    imageAccent: 'from-amber-500/25 via-amber-500/20 to-orange-600/25',
     videoUrl: '/project/Screen Recording 2026-08-06 194843.mp4'
   },
   {
@@ -212,7 +212,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       role: 'Head of Product Analytics',
       company: 'SaaS Analytics Enterprise'
     },
-    imageAccent: 'from-[#00F2FE]/25 via-purple-500/20 to-blue-600/25',
+    imageAccent: 'from-[#4FD1C5]/25 via-amber-500/20 to-amber-700/25',
     liveUrl: 'https://github.com/Nabeela0904/A-B-Testing-and-Experimentation-Platform-for-Product-Improvements'
   },
   {
@@ -244,7 +244,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       role: 'VP of Logistics & Operations',
       company: 'Omnichannel Retail Enterprise'
     },
-    imageAccent: 'from-emerald-500/25 via-teal-500/20 to-cyan-600/25',
+    imageAccent: 'from-emerald-500/25 via-teal-500/20 to-amber-700/25',
     liveUrl: 'https://github.com/Nabeela0904/-Inventory-Management-Optimization'
   },
   {
@@ -276,7 +276,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       role: 'VP of People & Culture',
       company: 'Global Talent Enterprise'
     },
-    imageAccent: 'from-pink-500/25 via-purple-500/20 to-indigo-600/25',
+    imageAccent: 'from-orange-500/25 via-amber-500/20 to-orange-700/25',
     liveUrl: 'https://github.com/Nabeela0904/Employee-Attrition-Analysis-for-HR-Insights'
   }
 ];

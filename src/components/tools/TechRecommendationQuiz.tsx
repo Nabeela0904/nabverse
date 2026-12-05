@@ -72,57 +72,57 @@ export const TechRecommendationQuiz: React.FC = () => {
   const rec = getRecommendation();
 
   return (
-    <div className="bg-white dark:bg-[#0F172A] rounded-3xl p-6 md:p-10 border border-slate-200 dark:border-slate-800 relative overflow-hidden">
+    <div className="bg-white dark:bg-[#102930] rounded-3xl p-6 md:p-10 border border-stone-200 dark:border-[#1B3B44] relative overflow-hidden">
       <div className="flex items-center gap-3 mb-6">
-        <div className="p-3 rounded-2xl bg-purple-500/10 border border-purple-500/30 text-[#6D28D9] dark:text-[#C084FC]">
+        <div className="p-3 rounded-2xl bg-teal-500/10 border border-teal-500/30 text-[#8B6B2E] dark:text-[#F3E5C3]">
           <Cpu className="w-6 h-6" />
         </div>
         <div>
-          <h3 className="text-2xl font-bold text-slate-950 dark:text-white font-heading">Technology Recommendation Wizard</h3>
-          <p className="text-sm text-slate-600 dark:text-slate-400">Answer 3 quick questions to discover your optimal software architecture.</p>
+          <h3 className="text-2xl font-bold text-[#0A1E22] dark:text-white font-heading">Technology Recommendation Wizard</h3>
+          <p className="text-sm text-[#4F686D] dark:text-[#94B0B3]">Answer 3 quick questions to discover your optimal software architecture.</p>
         </div>
       </div>
 
       {step < questions.length ? (
         <div className="space-y-6">
-          <div className="flex justify-between items-center text-xs font-semibold text-[#6D28D9] dark:text-[#C084FC]">
+          <div className="flex justify-between items-center text-xs font-semibold text-[#8B6B2E] dark:text-[#F3E5C3]">
             <span>Question {step + 1} of {questions.length}</span>
             <span>{Math.round(((step + 1) / questions.length) * 100)}% Completed</span>
           </div>
 
-          <h4 className="text-xl font-bold text-slate-950 dark:text-white font-heading">{questions[step].title}</h4>
+          <h4 className="text-xl font-bold text-[#0A1E22] dark:text-white font-heading">{questions[step].title}</h4>
 
           <div className="grid grid-cols-1 gap-3">
             {questions[step].options.map(opt => (
               <button
                 key={opt.val}
                 onClick={() => handleSelect(questions[step].key, opt.val)}
-                className="p-4 rounded-2xl bg-slate-100 dark:bg-[#0A0F1D] hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 hover:border-purple-500/50 text-left text-slate-800 dark:text-slate-200 text-sm font-semibold transition-all flex items-center justify-between group"
+                className="p-4 rounded-2xl bg-stone-100 dark:bg-[#0B1F24] hover:bg-stone-200 dark:hover:bg-[#16363F] border border-stone-200 dark:border-[#1B3B44] hover:border-teal-500/50 text-left text-[#1D353A] dark:text-[#E3E8E6] text-sm font-semibold transition-all flex items-center justify-between group"
               >
                 <span>{opt.label}</span>
-                <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#6D28D9] dark:group-hover:text-[#C084FC] group-hover:translate-x-1 transition-all" />
+                <ArrowRight className="w-4 h-4 text-stone-400 group-hover:text-[#8B6B2E] dark:group-hover:text-[#F3E5C3] group-hover:translate-x-1 transition-all" />
               </button>
             ))}
           </div>
         </div>
       ) : (
-        <div className="p-6 rounded-2xl bg-white dark:bg-[#0A0F1D] border border-purple-500/40 shadow-xl space-y-4">
+        <div className="p-6 rounded-2xl bg-white dark:bg-[#0B1F24] border border-teal-500/40 shadow-xl space-y-4">
           <div className="flex items-center gap-2 text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
             <CheckCircle2 className="w-4 h-4" /> Recommended Architecture Stack
           </div>
-          <div className="text-2xl font-extrabold text-slate-950 dark:text-white font-heading">{rec.stack}</div>
-          <p className="text-xs text-slate-800 dark:text-slate-200 leading-relaxed">{rec.reason}</p>
+          <div className="text-2xl font-extrabold text-[#0A1E22] dark:text-white font-heading">{rec.stack}</div>
+          <p className="text-xs text-[#1D353A] dark:text-[#E3E8E6] leading-relaxed">{rec.reason}</p>
 
           <div className="pt-4 flex flex-col sm:flex-row gap-3">
             <a
               href="#contact"
-              className="py-2.5 px-5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs transition-all flex items-center justify-center min-h-[44px]"
+              className="py-2.5 px-5 rounded-xl bg-teal-800 dark:bg-teal-500 hover:bg-teal-900 dark:hover:bg-teal-400 text-white dark:text-[#061417] font-bold text-xs transition-all flex items-center justify-center min-h-[44px]"
             >
               Discuss Architecture Spec
             </a>
             <button
               onClick={() => { setStep(0); setAnswers({ goal: '', traffic: '', data: '', hosting: '' }); }}
-              className="py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-semibold text-xs transition-all flex items-center justify-center gap-1.5 border border-slate-300 dark:border-slate-700 min-h-[44px]"
+              className="py-2.5 px-4 rounded-xl bg-stone-100 dark:bg-[#16363F] hover:bg-stone-200 dark:hover:bg-[#1E4752] text-[#1D353A] dark:text-[#E3E8E6] font-semibold text-xs transition-all flex items-center justify-center gap-1.5 border border-stone-300 dark:border-[#234B56] min-h-[44px]"
             >
               <RotateCcw className="w-3.5 h-3.5" /> Reset Quiz
             </button>

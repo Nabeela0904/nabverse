@@ -5,6 +5,7 @@ import { Footer } from './components/layout/Footer';
 import { AiAssistantModal } from './components/tools/AiAssistantModal';
 import { CursorEffect } from './components/layout/CursorEffect';
 import { FloatingWhatsApp } from './components/layout/FloatingWhatsApp';
+import { LiveBackground } from './components/layout/LiveBackground';
 
 import { Home } from './pages/Home';
 
@@ -32,7 +33,7 @@ const ScrollToTop = () => {
 
 const PageFallback = () => (
   <div className="min-h-[60vh] flex items-center justify-center pt-32">
-    <div className="w-8 h-8 border-2 border-[#0284C7] dark:border-[#00F2FE] border-t-transparent rounded-full animate-spin" />
+    <div className="w-8 h-8 border-2 border-[#0F4C5C] dark:border-[#4FD1C5] border-t-transparent rounded-full animate-spin" />
   </div>
 );
 
@@ -70,10 +71,11 @@ export const App: React.FC = () => {
     <Router>
       <ScrollToTop />
       <CursorEffect />
-      <div className={`min-h-screen flex flex-col justify-between transition-colors duration-200 ${isDark ? 'dark bg-[#04060C] text-white' : 'light bg-white text-slate-950'}`}>
+      <div className={`relative min-h-screen flex flex-col justify-between transition-colors duration-200 ${isDark ? 'dark bg-[#061417] text-[#F9F7F2]' : 'light bg-[#F9F7F2] text-[#0A1E22]'}`}>
+        <LiveBackground isDark={isDark} />
         <Navbar isDark={isDark} toggleTheme={toggleTheme} />
         
-        <main className="flex-1">
+        <main className="flex-1 relative z-10">
           <Suspense fallback={<PageFallback />}>
             <Routes>
               <Route path="/" element={<Home />} />

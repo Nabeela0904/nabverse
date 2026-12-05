@@ -38,17 +38,17 @@ export const Navbar: React.FC<{ isDark: boolean; toggleTheme: () => void }> = ({
             scrolled ? 'mt-2' : 'mt-4'
           }`}
         >
-          <div className="px-5 py-3 rounded-2xl bg-white/95 dark:bg-[#0A0F1D]/95 border border-slate-200 dark:border-slate-800 shadow-xl backdrop-blur-2xl flex items-center justify-between">
+          <div className="px-5 py-3 rounded-2xl bg-white/95 dark:bg-[#0B1F24]/95 border border-stone-200 dark:border-[#1B3B44] shadow-xl backdrop-blur-2xl flex items-center justify-between">
             {/* Logo */}
             <Link to="/" className="flex items-center gap-2.5 group" aria-label="NabVerse Homepage">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#00F2FE] via-[#8A2BE2] to-[#FF007F] flex items-center justify-center shadow-[0_0_20px_rgba(0,242,254,0.4)] group-hover:scale-105 transition-transform duration-300">
-                <span className="text-white text-lg font-black tracking-wider font-heading">N</span>
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#4FD1C5] via-[#2DD4BF] to-[#F3E5C3] flex items-center justify-center shadow-[0_0_20px_rgba(79,209,197,0.4)] group-hover:scale-105 transition-transform duration-300">
+                <span className="text-[#061417] text-lg font-black tracking-wider font-heading">N</span>
               </div>
               <div>
-                <span className="font-extrabold text-sm md:text-base leading-none block tracking-wide text-slate-950 dark:text-white font-heading">
+                <span className="font-extrabold text-sm md:text-base leading-none block tracking-wide text-[#0A1E22] dark:text-white font-heading">
                   NABVERSE
                 </span>
-                <span className="text-[8px] sm:text-[9px] font-black text-[#0284C7] dark:text-[#00F2FE] uppercase tracking-[0.18em] leading-none block mt-0.5 font-heading">
+                <span className="text-[8px] sm:text-[9px] font-black text-[#0F4C5C] dark:text-[#4FD1C5] uppercase tracking-[0.18em] leading-none block mt-0.5 font-heading">
                   THINK BIGGER. BUILD BETTER.
                 </span>
               </div>
@@ -63,8 +63,8 @@ export const Navbar: React.FC<{ isDark: boolean; toggleTheme: () => void }> = ({
                       to={link.path}
                       className={`text-xs font-black tracking-wide transition-colors py-1 ${
                         location.pathname === link.path
-                          ? 'text-[#0284C7] dark:text-[#00F2FE]'
-                          : 'text-slate-800 dark:text-slate-200 hover:text-[#0284C7] dark:hover:text-[#00F2FE]'
+                          ? 'text-[#0F4C5C] dark:text-[#4FD1C5]'
+                          : 'text-[#1D353A] dark:text-[#E3E8E6] hover:text-[#0F4C5C] dark:hover:text-[#4FD1C5]'
                       }`}
                     >
                       {link.name}
@@ -73,20 +73,20 @@ export const Navbar: React.FC<{ isDark: boolean; toggleTheme: () => void }> = ({
                 ))}
               </div>
 
-              <div className="flex items-center gap-3 pl-4 border-l border-slate-200 dark:border-slate-800">
+              <div className="flex items-center gap-3 pl-4 border-l border-stone-200 dark:border-[#1B3B44]">
                 {/* Currency Selector */}
                 <div className="relative">
                   <button
                     onClick={() => setCurrencyDropdown(!currencyDropdown)}
-                    className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-[#04060C] border border-slate-200 dark:border-slate-800 text-xs font-extrabold text-slate-950 dark:text-white hover:border-[#0284C7] dark:hover:border-[#00F2FE] transition-all"
+                    className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-stone-100 dark:bg-[#061417] border border-stone-200 dark:border-[#1B3B44] text-xs font-extrabold text-[#0A1E22] dark:text-white hover:border-[#0F4C5C] dark:hover:border-[#4FD1C5] transition-all"
                     title={`Current currency: ${config.code} (${config.symbol})`}
                   >
-                    <Coins className="w-3.5 h-3.5 text-[#0284C7] dark:text-[#00F2FE]" />
+                    <Coins className="w-3.5 h-3.5 text-[#0F4C5C] dark:text-[#4FD1C5]" />
                     <span>{config.code} ({config.symbol})</span>
                   </button>
 
                   {currencyDropdown && (
-                    <div className="absolute right-0 mt-2 w-44 rounded-xl bg-white dark:bg-[#0A0F1D] border border-slate-200 dark:border-slate-800 shadow-2xl p-1.5 space-y-1 z-50">
+                    <div className="absolute right-0 mt-2 w-44 rounded-xl bg-white dark:bg-[#0B1F24] border border-stone-200 dark:border-[#1B3B44] shadow-2xl p-1.5 space-y-1 z-50">
                       {Object.keys(CURRENCIES).map((cCode) => {
                         const c = CURRENCIES[cCode as CurrencyCode];
                         return (
@@ -98,8 +98,8 @@ export const Navbar: React.FC<{ isDark: boolean; toggleTheme: () => void }> = ({
                             }}
                             className={`w-full text-left px-3 py-1.5 rounded-lg text-xs font-bold flex items-center justify-between ${
                               currency === c.code
-                                ? 'bg-cyan-500/10 text-[#0284C7] dark:text-[#00F2FE] font-black'
-                                : 'text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
+                                ? 'bg-teal-500/10 text-[#0F4C5C] dark:text-[#4FD1C5] font-black'
+                                : 'text-[#1D353A] dark:text-[#E3E8E6] hover:bg-stone-100 dark:hover:bg-[#16363F]'
                             }`}
                           >
                             <span>{c.code}</span>
@@ -114,21 +114,21 @@ export const Navbar: React.FC<{ isDark: boolean; toggleTheme: () => void }> = ({
                 {/* Language Switcher */}
                 <button
                   onClick={() => setLang(lang === 'EN' ? 'AR' : 'EN')}
-                  className="flex items-center gap-1 text-xs font-black text-slate-950 dark:text-white hover:text-[#0284C7] dark:hover:text-[#00F2FE] transition-colors"
+                  className="flex items-center gap-1 text-xs font-black text-[#0A1E22] dark:text-white hover:text-[#0F4C5C] dark:hover:text-[#4FD1C5] transition-colors"
                   aria-label="Switch interface language"
                 >
-                  <Globe className="w-4 h-4 text-[#0284C7] dark:text-[#00F2FE]" aria-hidden="true" />
+                  <Globe className="w-4 h-4 text-[#0F4C5C] dark:text-[#4FD1C5]" aria-hidden="true" />
                   <span>{lang}</span>
                 </button>
 
                 {/* Theme Toggle */}
                 <button
                   onClick={toggleTheme}
-                  className="p-2 rounded-xl bg-slate-100 dark:bg-[#0A0F1D] border border-slate-200 dark:border-slate-800 text-slate-950 dark:text-white hover:text-[#0284C7] dark:hover:text-[#00F2FE] transition-colors shadow-sm"
+                  className="p-2 rounded-xl bg-stone-100 dark:bg-[#0B1F24] border border-stone-200 dark:border-[#1B3B44] text-[#0A1E22] dark:text-white hover:text-[#0F4C5C] dark:hover:text-[#4FD1C5] transition-colors shadow-sm"
                   title="Toggle Light and Dark Theme"
                   aria-label="Toggle Light and Dark Theme"
                 >
-                  {isDark ? <Sun className="w-4 h-4 text-amber-400" aria-hidden="true" /> : <Moon className="w-4 h-4 text-[#0284C7]" aria-hidden="true" />}
+                  {isDark ? <Sun className="w-4 h-4 text-[#F3E5C3]" aria-hidden="true" /> : <Moon className="w-4 h-4 text-[#0F4C5C]" aria-hidden="true" />}
                 </button>
 
                 {/* CTA Button */}
@@ -142,16 +142,16 @@ export const Navbar: React.FC<{ isDark: boolean; toggleTheme: () => void }> = ({
             <div className="flex items-center gap-2 lg:hidden">
               <button
                 onClick={toggleTheme}
-                className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-slate-100 dark:bg-[#0A0F1D] border border-slate-200 dark:border-slate-800 text-slate-950 dark:text-white flex items-center justify-center"
+                className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-stone-100 dark:bg-[#0B1F24] border border-stone-200 dark:border-[#1B3B44] text-[#0A1E22] dark:text-white flex items-center justify-center"
                 title="Toggle Theme"
                 aria-label="Toggle Theme"
               >
-                {isDark ? <Sun className="w-4 h-4 text-amber-400" aria-hidden="true" /> : <Moon className="w-4 h-4 text-[#0284C7]" aria-hidden="true" />}
+                {isDark ? <Sun className="w-4 h-4 text-[#F3E5C3]" aria-hidden="true" /> : <Moon className="w-4 h-4 text-[#0F4C5C]" aria-hidden="true" />}
               </button>
 
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="min-h-[44px] min-w-[44px] rounded-xl flex items-center justify-center bg-slate-100 dark:bg-[#0A0F1D] border border-slate-200 dark:border-slate-800 text-slate-950 dark:text-white"
+                className="min-h-[44px] min-w-[44px] rounded-xl flex items-center justify-center bg-stone-100 dark:bg-[#0B1F24] border border-stone-200 dark:border-[#1B3B44] text-[#0A1E22] dark:text-white"
                 title="Toggle Navigation Menu"
                 aria-label="Toggle Mobile Navigation Menu"
               >
@@ -162,7 +162,7 @@ export const Navbar: React.FC<{ isDark: boolean; toggleTheme: () => void }> = ({
 
           {/* Mobile Drawer */}
           {mobileMenuOpen && (
-            <div className="lg:hidden mt-2 p-5 sm:p-6 rounded-2xl bg-white/95 dark:bg-[#0A0F1D]/95 border border-slate-200 dark:border-slate-800 flex flex-col gap-3 shadow-2xl backdrop-blur-2xl max-h-[calc(100vh-100px)] overflow-y-auto">
+            <div className="lg:hidden mt-2 p-5 sm:p-6 rounded-2xl bg-white/95 dark:bg-[#0B1F24]/95 border border-stone-200 dark:border-[#1B3B44] flex flex-col gap-3 shadow-2xl backdrop-blur-2xl max-h-[calc(100vh-100px)] overflow-y-auto">
               <div className="flex flex-col gap-1.5">
                 {navLinks.map((link) => (
                   <Link
@@ -171,8 +171,8 @@ export const Navbar: React.FC<{ isDark: boolean; toggleTheme: () => void }> = ({
                     onClick={() => setMobileMenuOpen(false)}
                     className={`text-sm sm:text-base font-extrabold px-3 min-h-[44px] flex items-center rounded-xl transition-colors ${
                       location.pathname === link.path
-                        ? 'text-[#0284C7] dark:text-[#00F2FE] bg-cyan-500/10 font-black'
-                        : 'text-slate-950 dark:text-white hover:text-[#0284C7] dark:hover:text-[#00F2FE] hover:bg-slate-100 dark:hover:bg-slate-800/60'
+                        ? 'text-[#0F4C5C] dark:text-[#4FD1C5] bg-teal-500/10 font-black'
+                        : 'text-[#0A1E22] dark:text-white hover:text-[#0F4C5C] dark:hover:text-[#4FD1C5] hover:bg-stone-100 dark:hover:bg-[#16363F]/60'
                     }`}
                   >
                     {link.name}
@@ -181,8 +181,8 @@ export const Navbar: React.FC<{ isDark: boolean; toggleTheme: () => void }> = ({
               </div>
 
               {/* Mobile Currency Selector */}
-              <div className="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-1.5">
-                <span className="text-xs font-bold text-slate-500 dark:text-slate-400 block px-3">Select Currency</span>
+              <div className="pt-2 border-t border-stone-200 dark:border-[#1B3B44] space-y-1.5">
+                <span className="text-xs font-bold text-stone-500 dark:text-[#94B0B3] block px-3">Select Currency</span>
                 <div className="grid grid-cols-3 gap-2 px-1">
                   {Object.keys(CURRENCIES).map((cCode) => {
                     const c = CURRENCIES[cCode as CurrencyCode];
@@ -194,8 +194,8 @@ export const Navbar: React.FC<{ isDark: boolean; toggleTheme: () => void }> = ({
                         }}
                         className={`py-2 px-2 rounded-xl text-xs font-black transition-all ${
                           currency === c.code
-                            ? 'bg-[#0284C7] dark:bg-[#00F2FE] text-white dark:text-slate-950'
-                            : 'bg-slate-100 dark:bg-[#04060C] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800'
+                            ? 'bg-[#0F4C5C] dark:bg-[#4FD1C5] text-white dark:text-[#061417]'
+                            : 'bg-stone-100 dark:bg-[#061417] text-[#1D353A] dark:text-[#E3E8E6] border border-stone-200 dark:border-[#1B3B44]'
                         }`}
                       >
                         {c.code} ({c.symbol})
@@ -205,13 +205,13 @@ export const Navbar: React.FC<{ isDark: boolean; toggleTheme: () => void }> = ({
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between border-t border-slate-200 dark:border-slate-800 pt-3 mt-1 gap-3">
+              <div className="flex flex-wrap items-center justify-between border-t border-stone-200 dark:border-[#1B3B44] pt-3 mt-1 gap-3">
                 <button
                   onClick={() => setLang(lang === 'EN' ? 'AR' : 'EN')}
-                  className="min-h-[44px] flex items-center gap-1.5 text-xs sm:text-sm font-black text-slate-950 dark:text-white px-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800"
+                  className="min-h-[44px] flex items-center gap-1.5 text-xs sm:text-sm font-black text-[#0A1E22] dark:text-white px-3 rounded-xl hover:bg-stone-100 dark:hover:bg-[#16363F]"
                   aria-label="Switch Language"
                 >
-                  <Globe className="w-4 h-4 text-[#0284C7] dark:text-[#00F2FE]" aria-hidden="true" />
+                  <Globe className="w-4 h-4 text-[#0F4C5C] dark:text-[#4FD1C5]" aria-hidden="true" />
                   <span>Language: {lang}</span>
                 </button>
 

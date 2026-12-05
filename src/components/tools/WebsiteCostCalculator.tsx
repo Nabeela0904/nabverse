@@ -79,14 +79,14 @@ Website: https://nabdigitalstudio.com`;
   };
 
   return (
-    <div className="card bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 relative overflow-hidden">
+    <div className="card bg-white dark:bg-[#102930] border border-stone-200 dark:border-[#1B3B44] relative overflow-hidden">
       <div className="flex items-center gap-3 mb-6">
-        <div className="p-3 rounded-2xl bg-cyan-500/10 border border-[#0284C7]/30 dark:border-[#00F2FE]/30 text-[#0284C7] dark:text-[#00F2FE] shadow-[0_0_15px_rgba(0,242,254,0.2)]">
+        <div className="p-3 rounded-2xl bg-teal-500/10 border border-[#0F4C5C]/30 dark:border-[#4FD1C5]/30 text-[#0F4C5C] dark:text-[#4FD1C5] shadow-[0_0_15px_rgba(79,209,197,0.2)]">
           <Calculator className="w-6 h-6" />
         </div>
         <div>
-          <h3 className="text-2xl font-bold text-slate-950 dark:text-white font-heading">Website & Web App Cost Calculator</h3>
-          <p className="text-xs text-slate-600 dark:text-slate-400 font-medium">Configure your exact specifications for an instant real-time quote estimate.</p>
+          <h3 className="text-2xl font-bold text-[#0A1E22] dark:text-white font-heading">Website & Web App Cost Calculator</h3>
+          <p className="text-xs text-[#4F686D] dark:text-[#94B0B3] font-medium">Configure your exact specifications for an instant real-time quote estimate.</p>
         </div>
       </div>
 
@@ -94,7 +94,7 @@ Website: https://nabdigitalstudio.com`;
         <div className="lg:col-span-2 space-y-6">
           {/* Step 1 */}
           <div>
-            <label className="text-xs font-bold text-[#0284C7] dark:text-[#00F2FE] uppercase tracking-wider block mb-3 font-heading">1. Select Project Type</label>
+            <label className="text-xs font-bold text-[#0F4C5C] dark:text-[#4FD1C5] uppercase tracking-wider block mb-3 font-heading">1. Select Project Type</label>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {[
                 { id: 'landing', label: 'Landing Page', basePrice: 899 },
@@ -107,12 +107,12 @@ Website: https://nabdigitalstudio.com`;
                   onClick={() => setProjectType(item.id as any)}
                   className={`p-3 rounded-xl border text-left transition-all ${
                     projectType === item.id
-                      ? 'bg-cyan-500/15 border-[#0284C7] dark:border-[#00F2FE] text-slate-950 dark:text-white shadow-[0_0_15px_rgba(0,242,254,0.3)] font-bold'
-                      : 'bg-slate-100 dark:bg-[#0A0F1D] border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-slate-400'
+                      ? 'bg-teal-500/15 border-[#0F4C5C] dark:border-[#4FD1C5] text-[#0A1E22] dark:text-white shadow-[0_0_15px_rgba(79,209,197,0.3)] font-bold'
+                      : 'bg-stone-100 dark:bg-[#0B1F24] border-stone-200 dark:border-[#1B3B44] text-[#4F686D] dark:text-[#94B0B3] hover:border-stone-400'
                   }`}
                 >
                   <span className="text-sm font-semibold block font-heading">{item.label}</span>
-                  <span className="text-xs text-[#0284C7] dark:text-[#00F2FE] font-bold mt-1 block">{formatPrice(item.basePrice)}+</span>
+                  <span className="text-xs text-[#0F4C5C] dark:text-[#4FD1C5] font-bold mt-1 block">{formatPrice(item.basePrice)}+</span>
                 </button>
               ))}
             </div>
@@ -120,7 +120,7 @@ Website: https://nabdigitalstudio.com`;
 
           {/* Step 2 */}
           <div>
-            <label className="text-xs font-bold text-[#6D28D9] dark:text-[#C084FC] uppercase tracking-wider block mb-3 font-heading">2. Design & Aesthetics Tier</label>
+            <label className="text-xs font-bold text-[#8B6B2E] dark:text-[#F3E5C3] uppercase tracking-wider block mb-3 font-heading">2. Design & Aesthetics Tier</label>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {[
                 { id: 'standard', label: 'Clean Modern', desc: 'Sleek, responsive & minimal' },
@@ -132,12 +132,12 @@ Website: https://nabdigitalstudio.com`;
                   onClick={() => setDesignLevel(tier.id as any)}
                   className={`p-3 rounded-xl border text-left transition-all ${
                     designLevel === tier.id
-                      ? 'bg-purple-500/20 border-[#6D28D9] dark:border-[#C084FC] text-slate-950 dark:text-white shadow-[0_0_15px_rgba(138,43,226,0.3)] font-bold'
-                      : 'bg-slate-100 dark:bg-[#0A0F1D] border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-slate-400'
+                      ? 'bg-teal-500/20 border-[#8B6B2E] dark:border-[#F3E5C3] text-[#0A1E22] dark:text-white shadow-[0_0_15px_rgba(243,229,195,0.3)] font-bold'
+                      : 'bg-stone-100 dark:bg-[#0B1F24] border-stone-200 dark:border-[#1B3B44] text-[#4F686D] dark:text-[#94B0B3] hover:border-stone-400'
                   }`}
                 >
                   <span className="text-sm font-semibold block font-heading">{tier.label}</span>
-                  <span className="text-xs text-slate-600 dark:text-slate-400 mt-1 block font-medium">{tier.desc}</span>
+                  <span className="text-xs text-[#4F686D] dark:text-[#94B0B3] mt-1 block font-medium">{tier.desc}</span>
                 </button>
               ))}
             </div>
@@ -153,13 +153,13 @@ Website: https://nabdigitalstudio.com`;
                   onClick={() => toggleFeature(feat.id)}
                   className={`p-3 rounded-xl border text-left flex items-start justify-between transition-all ${
                     selectedFeatures.includes(feat.id)
-                      ? 'bg-slate-100 dark:bg-[#0A0F1D] border-emerald-500 text-slate-950 dark:text-slate-100'
-                      : 'bg-white dark:bg-[#0A0F1D] border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-slate-400'
+                      ? 'bg-stone-100 dark:bg-[#0B1F24] border-emerald-500 text-[#0A1E22] dark:text-[#F9F7F2]'
+                      : 'bg-white dark:bg-[#0B1F24] border-stone-200 dark:border-[#1B3B44] text-[#4F686D] dark:text-[#94B0B3] hover:border-stone-400'
                   }`}
                 >
                   <div>
                     <span className="text-sm font-semibold block font-heading">{feat.label}</span>
-                    <span className="text-xs text-slate-600 dark:text-slate-400 block font-medium">{feat.desc}</span>
+                    <span className="text-xs text-[#4F686D] dark:text-[#94B0B3] block font-medium">{feat.desc}</span>
                   </div>
                   <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 ml-2">+{formatPrice(feat.price)}</span>
                 </button>
@@ -169,36 +169,36 @@ Website: https://nabdigitalstudio.com`;
         </div>
 
         {/* Summary Card */}
-        <div className="card bg-white dark:bg-[#0A0F1D] border-slate-200 dark:border-slate-800 flex flex-col justify-between shadow-xl">
+        <div className="card bg-white dark:bg-[#0B1F24] border-stone-200 dark:border-[#1B3B44] flex flex-col justify-between shadow-xl">
           <div>
-            <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4 mb-4">
-              <span className="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider font-heading">Estimated Investment</span>
+            <div className="flex items-center justify-between border-b border-stone-200 dark:border-[#1B3B44] pb-4 mb-4">
+              <span className="text-xs font-bold text-[#4F686D] dark:text-[#94B0B3] uppercase tracking-wider font-heading">Estimated Investment</span>
               <span className="badge badge-primary">Live Quote</span>
             </div>
 
             <div className="mb-6">
-              <div className="text-3xl sm:text-4xl font-black text-slate-950 dark:text-white font-heading tracking-tight">
+              <div className="text-3xl sm:text-4xl font-black text-[#0A1E22] dark:text-white font-heading tracking-tight">
                 {formatPrice(totalEst)}
               </div>
-              <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 font-medium">Includes source code, deployment & post-launch warranty.</p>
+              <p className="text-xs text-[#4F686D] dark:text-[#94B0B3] mt-1 font-medium">Includes source code, deployment & post-launch warranty.</p>
             </div>
 
-            <div className="space-y-2 mb-6 text-xs text-slate-800 dark:text-slate-200 font-medium">
-              <div className="flex justify-between py-1 border-b border-slate-200 dark:border-slate-800">
-                <span className="text-slate-600 dark:text-slate-400">Project Type:</span>
-                <span className="font-bold text-slate-950 dark:text-white capitalize">{projectType}</span>
+            <div className="space-y-2 mb-6 text-xs text-[#1D353A] dark:text-[#E3E8E6] font-medium">
+              <div className="flex justify-between py-1 border-b border-stone-200 dark:border-[#1B3B44]">
+                <span className="text-[#4F686D] dark:text-[#94B0B3]">Project Type:</span>
+                <span className="font-bold text-[#0A1E22] dark:text-white capitalize">{projectType}</span>
               </div>
-              <div className="flex justify-between py-1 border-b border-slate-200 dark:border-slate-800">
-                <span className="text-slate-600 dark:text-slate-400">Design Tier:</span>
-                <span className="font-bold text-slate-950 dark:text-white capitalize">{designLevel}</span>
+              <div className="flex justify-between py-1 border-b border-stone-200 dark:border-[#1B3B44]">
+                <span className="text-[#4F686D] dark:text-[#94B0B3]">Design Tier:</span>
+                <span className="font-bold text-[#0A1E22] dark:text-white capitalize">{designLevel}</span>
               </div>
-              <div className="flex justify-between py-1 border-b border-slate-200 dark:border-slate-800">
-                <span className="text-slate-600 dark:text-slate-400">Add-on Features:</span>
-                <span className="font-bold text-[#0284C7] dark:text-[#00F2FE]">{selectedFeatures.length} Included</span>
+              <div className="flex justify-between py-1 border-b border-stone-200 dark:border-[#1B3B44]">
+                <span className="text-[#4F686D] dark:text-[#94B0B3]">Add-on Features:</span>
+                <span className="font-bold text-[#0F4C5C] dark:text-[#4FD1C5]">{selectedFeatures.length} Included</span>
               </div>
             </div>
 
-            <div className="p-3 rounded-xl bg-cyan-500/10 border border-[#0284C7]/30 dark:border-[#00F2FE]/30 text-xs text-[#0284C7] dark:text-[#00F2FE] flex items-start gap-2 mb-6 font-medium">
+            <div className="p-3 rounded-xl bg-teal-500/10 border border-[#0F4C5C]/30 dark:border-[#4FD1C5]/30 text-xs text-[#0F4C5C] dark:text-[#4FD1C5] flex items-start gap-2 mb-6 font-medium">
               <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5" />
               <span>Includes 100% money-back satisfaction guarantee and 95+ speed score compliance.</span>
             </div>
@@ -217,7 +217,7 @@ Website: https://nabdigitalstudio.com`;
               className="btn-outline w-full sm:w-1/2 text-center flex items-center justify-center min-h-[44px]"
             >
               <span>Book Consultation</span>
-              <ArrowRight className="w-4 h-4 text-[#0284C7] dark:text-[#00F2FE]" />
+              <ArrowRight className="w-4 h-4 text-[#0F4C5C] dark:text-[#4FD1C5]" />
             </a>
           </div>
         </div>

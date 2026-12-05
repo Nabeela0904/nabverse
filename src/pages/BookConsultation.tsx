@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Calendar as CalendarIcon, Clock, CheckCircle2, ShieldCheck, ArrowRight, Video, User, Download, ExternalLink, Mail } from 'lucide-react';
+import { Calendar as CalendarIcon, Clock, CheckCircle2, ArrowRight, Video, Download, ExternalLink, Mail, AlertCircle } from 'lucide-react';
 import confetti from 'canvas-confetti';
+import { sendSubmissionToNabverse, buildMailtoFallbackUrl } from '../utils/emailService';
 
 export const BookConsultation: React.FC = () => {
   const [selectedTime, setSelectedTime] = useState<string>('10:00 AM');
@@ -79,49 +80,45 @@ export const BookConsultation: React.FC = () => {
   };
 
   const [submitting, setSubmitting] = useState(false);
+  const [bookingError, setBookingError] = useState<string | null>(null);
+
+  const buildBookingFields = () => {
+    const { eventDate } = getEventDates();
+    const formattedDate = eventDate.toLocaleDateString('en-US', {
+      weekday: 'long',
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+    });
+
+    return {
+      'Form Type': '1-on-1 Strategy Session Booking',
+      'Client Name': clientInfo.name,
+      'Client Email': clientInfo.email,
+      'Company / Project': clientInfo.company || 'Not provided',
+      'Scheduled Day': `${selectedDate} (${formattedDate})`,
+      'Scheduled Time': selectedTime,
+      'Project Goals': clientInfo.message || 'Not provided',
+    };
+  };
 
   const handleBook = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (clientInfo.name && clientInfo.email) {
-      setSubmitting(true);
+    if (!clientInfo.name || !clientInfo.email) return;
 
-      const formPayload = new FormData();
-      formPayload.append('access_key', '9e54856a-026d-4d75-84d8-3cfb9d14d6dc');
-      formPayload.append('subject', `New 1:1 Strategy Booking: ${clientInfo.name}`);
-      formPayload.append('from_name', 'NabVerse Booking Engine');
-      formPayload.append('name', clientInfo.name);
-      formPayload.append('email', clientInfo.email);
-      formPayload.append('replyto', clientInfo.email);
-      formPayload.append('company', clientInfo.company || 'N/A');
-      formPayload.append('scheduled_day', selectedDate);
-      formPayload.append('scheduled_time', selectedTime);
-      formPayload.append('message', clientInfo.message || 'N/A');
+    setSubmitting(true);
+    setBookingError(null);
 
-      const mailSubject = encodeURIComponent(`1:1 Strategy Booking from ${clientInfo.name}`);
-      const mailBody = encodeURIComponent(
-        `NEW 1:1 STRATEGY SESSION BOOKING\n` +
-        `----------------------------------------\n` +
-        `Client Name: ${clientInfo.name}\n` +
-        `Client Email: ${clientInfo.email}\n` +
-        `Company: ${clientInfo.company || 'N/A'}\n` +
-        `Scheduled Day: ${selectedDate}\n` +
-        `Scheduled Time: ${selectedTime}\n` +
-        `Project Goals:\n${clientInfo.message || 'N/A'}\n`
-      );
+    const subject = `New 1:1 Strategy Booking: ${clientInfo.name} (${selectedDate} at ${selectedTime})`;
+    const result = await sendSubmissionToNabverse(subject, clientInfo.email, buildBookingFields());
 
-      try {
-        await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          body: formPayload
-        });
-      } catch (err) {
-        console.error('Web3Forms submit error:', err);
-      } finally {
-        window.open(`mailto:nabverse8@gmail.com?subject=${mailSubject}&body=${mailBody}`, '_blank');
-        setSubmitting(false);
-        setBooked(true);
-        confetti({ particleCount: 80, spread: 90, origin: { y: 0.7 } });
-      }
+    setSubmitting(false);
+
+    if (result.ok) {
+      setBooked(true);
+      confetti({ particleCount: 80, spread: 90, origin: { y: 0.7 } });
+    } else {
+      setBookingError(result.errorMessage || 'Failed to send booking.');
     }
   };
 
@@ -129,39 +126,39 @@ export const BookConsultation: React.FC = () => {
     <div className="container-custom pb-24 space-y-16" style={{ paddingTop: '200px' }}>
       {/* Header */}
       <div className="text-center space-y-4 max-w-3xl mx-auto">
-        <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#0284C7]/40 dark:border-[#00F2FE]/40 bg-cyan-500/15 text-[#0284C7] dark:text-[#00F2FE] text-xs font-extrabold uppercase tracking-widest backdrop-blur-md shadow-[0_0_15px_rgba(0,242,254,0.2)]">
-          <span className="w-2 h-2 rounded-full bg-[#0284C7] dark:bg-[#00F2FE] shadow-[0_0_8px_#00F2FE]" />
+        <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#0F4C5C]/40 dark:border-[#4FD1C5]/40 bg-teal-500/15 text-[#0F4C5C] dark:text-[#4FD1C5] text-xs font-extrabold uppercase tracking-widest backdrop-blur-md shadow-[0_0_15px_rgba(79,209,197,0.2)]">
+          <span className="w-2 h-2 rounded-full bg-[#0F4C5C] dark:bg-[#4FD1C5] shadow-[0_0_8px_#4FD1C5]" />
           EXECUTIVE STRATEGY SESSION
         </span>
-        <h1 className="text-4xl sm:text-6xl font-black text-slate-950 dark:text-white font-heading leading-tight pt-2">
+        <h1 className="text-4xl sm:text-6xl font-black text-[#0A1E22] dark:text-white font-heading leading-tight pt-2">
           Schedule Your 1-on-1 Scoping Call
         </h1>
-        <p className="text-base text-slate-800 dark:text-slate-200 font-semibold leading-relaxed pt-2">
+        <p className="text-base text-[#1D353A] dark:text-[#E3E8E6] font-semibold leading-relaxed pt-2">
           Book a 30-minute technical roadmap session with Nabeela and our lead solution architects. We will evaluate your current digital setup and outline your growth options.
         </p>
       </div>
 
       <div className="max-w-4xl mx-auto">
         {booked ? (
-          <div className="card bg-white dark:bg-[#0F172A] p-8 sm:p-12 text-center border border-emerald-500/40 space-y-8 shadow-2xl">
-            <div className="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-[#00FF87] flex items-center justify-center mx-auto shadow-[0_0_20px_rgba(0,255,135,0.3)]">
+          <div className="card bg-white dark:bg-[#102930] p-8 sm:p-12 text-center border border-emerald-500/40 space-y-8 shadow-2xl">
+            <div className="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-[#34D399] flex items-center justify-center mx-auto shadow-[0_0_20px_rgba(52,211,153,0.3)]">
               <CheckCircle2 className="w-10 h-10" />
             </div>
 
             <div className="space-y-3 max-w-lg mx-auto">
-              <h3 className="text-3xl font-black text-slate-950 dark:text-white font-heading">Strategy Session Confirmed!</h3>
-              <p className="text-sm text-slate-800 dark:text-slate-200 font-semibold">
-                Your 1:1 consultation with Nabeela is set for <span className="text-[#0284C7] dark:text-[#00F2FE] font-black">{selectedDate}</span> at <span className="text-[#0284C7] dark:text-[#00F2FE] font-black">{selectedTime}</span>.
+              <h3 className="text-3xl font-black text-[#0A1E22] dark:text-white font-heading">Strategy Session Confirmed!</h3>
+              <p className="text-sm text-[#1D353A] dark:text-[#E3E8E6] font-semibold">
+                Your 1:1 consultation with Nabeela is set for <span className="text-[#0F4C5C] dark:text-[#4FD1C5] font-black">{selectedDate}</span> at <span className="text-[#0F4C5C] dark:text-[#4FD1C5] font-black">{selectedTime}</span>.
               </p>
-              <div className="p-3 rounded-xl bg-slate-100 dark:bg-[#0A0F1D] border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center justify-center gap-2">
-                <Mail className="w-4 h-4 text-[#0284C7] dark:text-[#00F2FE]" />
-                <span>Booking notification sent to <strong className="text-slate-950 dark:text-white">nabverse8@gmail.com</strong> & <strong className="text-slate-950 dark:text-white">{clientInfo.email}</strong></span>
+              <div className="p-3 rounded-xl bg-stone-100 dark:bg-[#0B1F24] border border-stone-200 dark:border-[#1B3B44] text-xs font-bold text-[#28444A] dark:text-[#CBDADB] flex items-center justify-center gap-2">
+                <Mail className="w-4 h-4 text-[#0F4C5C] dark:text-[#4FD1C5]" />
+                <span>Booking details sent directly to <strong className="text-[#0A1E22] dark:text-white">nabverse8@gmail.com</strong> — we will reply to <strong className="text-[#0A1E22] dark:text-white">{clientInfo.email}</strong></span>
               </div>
             </div>
 
             {/* CUSTOMER CALENDAR ACTIONS */}
-            <div className="p-6 rounded-2xl bg-slate-100 dark:bg-[#0A0F1D] border border-slate-200 dark:border-slate-800 space-y-4 max-w-md mx-auto">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-400 block font-heading">
+            <div className="p-6 rounded-2xl bg-stone-100 dark:bg-[#0B1F24] border border-stone-200 dark:border-[#1B3B44] space-y-4 max-w-md mx-auto">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-[#4F686D] dark:text-[#94B0B3] block font-heading">
                 📅 Add Session To Your Personal Calendar
               </span>
 
@@ -170,7 +167,7 @@ export const BookConsultation: React.FC = () => {
                   href={getGoogleCalendarUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 py-3 px-4 rounded-xl bg-[#0284C7] dark:bg-[#00F2FE] text-white dark:text-slate-950 text-xs font-black transition-all flex items-center justify-center gap-2 shadow-md hover:opacity-90"
+                  className="flex-1 py-3 px-4 rounded-xl bg-[#0F4C5C] dark:bg-[#4FD1C5] text-white dark:text-[#061417] text-xs font-black transition-all flex items-center justify-center gap-2 shadow-md hover:opacity-90"
                 >
                   <CalendarIcon className="w-4 h-4" />
                   <span>Google Calendar</span>
@@ -180,7 +177,7 @@ export const BookConsultation: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleDownloadIcs}
-                  className="flex-1 py-3 px-4 rounded-xl bg-purple-600 text-white text-xs font-black transition-all flex items-center justify-center gap-2 shadow-md hover:bg-purple-700"
+                  className="flex-1 py-3 px-4 rounded-xl bg-teal-800 dark:bg-teal-500 text-white dark:text-[#061417] text-xs font-black transition-all flex items-center justify-center gap-2 shadow-md hover:bg-teal-900 dark:hover:bg-teal-400"
                 >
                   <Download className="w-4 h-4" />
                   <span>Apple / Outlook (.ics)</span>
@@ -189,13 +186,13 @@ export const BookConsultation: React.FC = () => {
             </div>
           </div>
         ) : (
-          <div className="card bg-white dark:bg-[#0F172A] p-8 sm:p-12 border border-slate-200 dark:border-slate-800 grid grid-cols-1 md:grid-cols-2 gap-10">
+          <div className="card bg-white dark:bg-[#102930] p-8 sm:p-12 border border-stone-200 dark:border-[#1B3B44] grid grid-cols-1 md:grid-cols-2 gap-10">
             {/* Slot Picker */}
             <div className="space-y-6">
-              <h3 className="text-xl font-black text-slate-950 dark:text-white font-heading">1. Select Consultation Slot</h3>
+              <h3 className="text-xl font-black text-[#0A1E22] dark:text-white font-heading">1. Select Consultation Slot</h3>
 
               <div className="space-y-3">
-                <label className="text-xs font-bold text-slate-600 dark:text-slate-400 block">Preferred Day</label>
+                <label className="text-xs font-bold text-[#4F686D] dark:text-[#94B0B3] block">Preferred Day</label>
                 <div className="grid grid-cols-3 gap-2">
                   {['Today', 'Tomorrow', 'In 2 Days'].map((day) => (
                     <button
@@ -204,8 +201,8 @@ export const BookConsultation: React.FC = () => {
                       onClick={() => setSelectedDate(day)}
                       className={`p-3 rounded-xl text-xs font-black border transition-all ${
                         selectedDate === day
-                          ? 'bg-[#0284C7] dark:bg-[#00F2FE] text-white dark:text-slate-950 border-[#0284C7] dark:border-[#00F2FE] shadow-[0_0_15px_rgba(0,242,254,0.3)]'
-                          : 'bg-slate-100 dark:bg-[#0A0F1D] border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200'
+                          ? 'bg-[#0F4C5C] dark:bg-[#4FD1C5] text-white dark:text-[#061417] border-[#0F4C5C] dark:border-[#4FD1C5] shadow-[0_0_15px_rgba(79,209,197,0.3)]'
+                          : 'bg-stone-100 dark:bg-[#0B1F24] border-stone-200 dark:border-[#1B3B44] text-[#1D353A] dark:text-[#E3E8E6]'
                       }`}
                     >
                       {day}
@@ -215,7 +212,7 @@ export const BookConsultation: React.FC = () => {
               </div>
 
               <div className="space-y-3">
-                <label className="text-xs font-bold text-slate-600 dark:text-slate-400 block">Available Time Slots</label>
+                <label className="text-xs font-bold text-[#4F686D] dark:text-[#94B0B3] block">Available Time Slots</label>
                 <div className="grid grid-cols-2 gap-2">
                   {times.map((t) => (
                     <button
@@ -224,8 +221,8 @@ export const BookConsultation: React.FC = () => {
                       onClick={() => setSelectedTime(t)}
                       className={`p-3 rounded-xl text-xs font-black border transition-all flex items-center gap-2 ${
                         selectedTime === t
-                          ? 'bg-[#6D28D9] dark:bg-[#8A2BE2] text-white border-[#6D28D9] dark:border-[#8A2BE2] shadow-[0_0_15px_rgba(138,43,226,0.3)]'
-                          : 'bg-slate-100 dark:bg-[#0A0F1D] border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200'
+                          ? 'bg-[#8B6B2E] dark:bg-[#E2C98A] text-white dark:text-[#061417] border-[#8B6B2E] dark:border-[#E2C98A] shadow-[0_0_15px_rgba(243,229,195,0.3)]'
+                          : 'bg-stone-100 dark:bg-[#0B1F24] border-stone-200 dark:border-[#1B3B44] text-[#1D353A] dark:text-[#E3E8E6]'
                       }`}
                     >
                       <Clock className="w-3.5 h-3.5" />
@@ -235,11 +232,11 @@ export const BookConsultation: React.FC = () => {
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-cyan-500/10 border border-[#0284C7]/30 dark:border-[#00F2FE]/30 space-y-2 text-xs">
-                <div className="flex items-center gap-2 text-[#0284C7] dark:text-[#00F2FE] font-black">
+              <div className="p-4 rounded-2xl bg-teal-500/10 border border-[#0F4C5C]/30 dark:border-[#4FD1C5]/30 space-y-2 text-xs">
+                <div className="flex items-center gap-2 text-[#0F4C5C] dark:text-[#4FD1C5] font-black">
                   <Video className="w-4 h-4" /> 1-on-1 Video Conference
                 </div>
-                <p className="text-slate-800 dark:text-slate-200 font-bold">
+                <p className="text-[#1D353A] dark:text-[#E3E8E6] font-bold">
                   Includes direct email dispatch to <strong>nabverse8@gmail.com</strong> and instant 1-click Google Calendar / .ics file sync for your calendar.
                 </p>
               </div>
@@ -247,60 +244,75 @@ export const BookConsultation: React.FC = () => {
 
             {/* Client Form */}
             <form onSubmit={handleBook} className="space-y-4">
-              <h3 className="text-xl font-black text-slate-950 dark:text-white font-heading">2. Your Contact Details</h3>
+              <h3 className="text-xl font-black text-[#0A1E22] dark:text-white font-heading">2. Your Contact Details</h3>
 
               <div>
-                <label className="text-xs font-extrabold text-slate-800 dark:text-slate-200 block mb-1">Your Full Name *</label>
+                <label className="text-xs font-extrabold text-[#1D353A] dark:text-[#E3E8E6] block mb-1">Your Full Name *</label>
                 <input
                   type="text"
                   required
                   value={clientInfo.name}
                   onChange={(e) => setClientInfo({ ...clientInfo, name: e.target.value })}
                   placeholder="Sarah Jenkins"
-                  className="w-full px-4 py-3 rounded-xl bg-white dark:bg-[#0A0F1D] text-slate-950 dark:text-white border border-slate-300 dark:border-slate-800 placeholder:text-slate-500 dark:placeholder:text-slate-400 font-bold text-xs focus:outline-none focus:border-[#0284C7] dark:focus:border-[#00F2FE]"
+                  className="w-full px-4 py-3 rounded-xl bg-white dark:bg-[#0B1F24] text-[#0A1E22] dark:text-white border border-stone-300 dark:border-[#1B3B44] placeholder:text-stone-500 dark:placeholder:text-stone-400 font-bold text-xs focus:outline-none focus:border-[#0F4C5C] dark:focus:border-[#4FD1C5]"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-extrabold text-slate-800 dark:text-slate-200 block mb-1">Business Email *</label>
+                <label className="text-xs font-extrabold text-[#1D353A] dark:text-[#E3E8E6] block mb-1">Business Email *</label>
                 <input
                   type="email"
                   required
                   value={clientInfo.email}
                   onChange={(e) => setClientInfo({ ...clientInfo, email: e.target.value })}
                   placeholder="sarah@company.com"
-                  className="w-full px-4 py-3 rounded-xl bg-white dark:bg-[#0A0F1D] text-slate-950 dark:text-white border border-slate-300 dark:border-slate-800 placeholder:text-slate-500 dark:placeholder:text-slate-400 font-bold text-xs focus:outline-none focus:border-[#0284C7] dark:focus:border-[#00F2FE]"
+                  className="w-full px-4 py-3 rounded-xl bg-white dark:bg-[#0B1F24] text-[#0A1E22] dark:text-white border border-stone-300 dark:border-[#1B3B44] placeholder:text-stone-500 dark:placeholder:text-stone-400 font-bold text-xs focus:outline-none focus:border-[#0F4C5C] dark:focus:border-[#4FD1C5]"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-extrabold text-slate-800 dark:text-slate-200 block mb-1">Company / Project Name</label>
+                <label className="text-xs font-extrabold text-[#1D353A] dark:text-[#E3E8E6] block mb-1">Company / Project Name</label>
                 <input
                   type="text"
                   value={clientInfo.company}
                   onChange={(e) => setClientInfo({ ...clientInfo, company: e.target.value })}
                   placeholder="Apex Care Telehealth"
-                  className="w-full px-4 py-3 rounded-xl bg-white dark:bg-[#0A0F1D] text-slate-950 dark:text-white border border-slate-300 dark:border-slate-800 placeholder:text-slate-500 dark:placeholder:text-slate-400 font-bold text-xs focus:outline-none focus:border-[#0284C7] dark:focus:border-[#00F2FE]"
+                  className="w-full px-4 py-3 rounded-xl bg-white dark:bg-[#0B1F24] text-[#0A1E22] dark:text-white border border-stone-300 dark:border-[#1B3B44] placeholder:text-stone-500 dark:placeholder:text-stone-400 font-bold text-xs focus:outline-none focus:border-[#0F4C5C] dark:focus:border-[#4FD1C5]"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-extrabold text-slate-800 dark:text-slate-200 block mb-1">Project Details / Goals</label>
+                <label className="text-xs font-extrabold text-[#1D353A] dark:text-[#E3E8E6] block mb-1">Project Details / Goals</label>
                 <textarea
                   rows={3}
                   value={clientInfo.message}
                   onChange={(e) => setClientInfo({ ...clientInfo, message: e.target.value })}
                   placeholder="Briefly describe what you'd like to discuss during our strategy session..."
-                  className="w-full px-4 py-3 rounded-xl bg-white dark:bg-[#0A0F1D] text-slate-950 dark:text-white border border-slate-300 dark:border-slate-800 placeholder:text-slate-500 dark:placeholder:text-slate-400 font-bold text-xs focus:outline-none focus:border-[#0284C7] dark:focus:border-[#00F2FE]"
+                  className="w-full px-4 py-3 rounded-xl bg-white dark:bg-[#0B1F24] text-[#0A1E22] dark:text-white border border-stone-300 dark:border-[#1B3B44] placeholder:text-stone-500 dark:placeholder:text-stone-400 font-bold text-xs focus:outline-none focus:border-[#0F4C5C] dark:focus:border-[#4FD1C5]"
                 />
               </div>
+
+              {bookingError && (
+                <div className="p-4 rounded-xl bg-orange-500/10 border border-orange-500/40 text-xs text-orange-700 dark:text-orange-300 space-y-2">
+                  <div className="flex items-center gap-2 font-bold">
+                    <AlertCircle className="w-4 h-4 shrink-0" />
+                    <span>{bookingError}</span>
+                  </div>
+                  <a
+                    href={buildMailtoFallbackUrl(`New 1:1 Strategy Booking: ${clientInfo.name}`, buildBookingFields())}
+                    className="inline-block underline font-extrabold hover:opacity-80"
+                  >
+                    Open in your email app to send directly to nabverse8@gmail.com →
+                  </a>
+                </div>
+              )}
 
               <button
                 type="submit"
                 disabled={submitting}
                 className="btn-primary w-full mt-4 flex items-center justify-center gap-2 disabled:opacity-50"
               >
-                <span>{submitting ? 'Dispatching Booking Details...' : 'Confirm Strategy Booking'}</span>
+                <span>{submitting ? 'Sending to nabverse8@gmail.com...' : 'Confirm Strategy Booking'}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </form>

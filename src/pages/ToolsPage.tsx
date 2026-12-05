@@ -23,14 +23,14 @@ export const ToolsPage: React.FC = () => {
     <div className="container-custom pb-24 space-y-16" style={{ paddingTop: '200px' }}>
       {/* Header */}
       <div className="text-center space-y-4 max-w-3xl mx-auto">
-        <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#0284C7]/40 dark:border-[#00F2FE]/40 bg-cyan-500/15 text-[#0284C7] dark:text-[#00F2FE] text-xs font-extrabold uppercase tracking-widest backdrop-blur-md shadow-[0_0_15px_rgba(0,242,254,0.2)]">
-          <span className="w-2 h-2 rounded-full bg-[#0284C7] dark:bg-[#00F2FE] shadow-[0_0_8px_#00F2FE]" />
+        <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#0F4C5C]/40 dark:border-[#4FD1C5]/40 bg-teal-500/15 text-[#0F4C5C] dark:text-[#4FD1C5] text-xs font-extrabold uppercase tracking-widest backdrop-blur-md shadow-[0_0_15px_rgba(79,209,197,0.2)]">
+          <span className="w-2 h-2 rounded-full bg-[#0F4C5C] dark:bg-[#4FD1C5] shadow-[0_0_8px_#4FD1C5]" />
           STUDIO INTERACTIVE SUITE
         </span>
-        <h1 className="text-4xl sm:text-6xl font-black text-slate-950 dark:text-white font-heading leading-tight pt-2">
+        <h1 className="text-4xl sm:text-6xl font-black text-[#0A1E22] dark:text-white font-heading leading-tight pt-2">
           Value-First Interactive Calculators & Demos
         </h1>
-        <p className="text-base text-slate-800 dark:text-slate-200 font-semibold leading-relaxed pt-2">
+        <p className="text-base text-[#1D353A] dark:text-[#E3E8E6] font-semibold leading-relaxed pt-2">
           Test our live tools, generate instant itemized cost specifications, project your 12-month ROI, and inspect real SQL queries in our BI command suite.
         </p>
 
@@ -44,8 +44,8 @@ export const ToolsPage: React.FC = () => {
                 onClick={() => setActiveTab(t.id as any)}
                 className={`px-4 py-2.5 rounded-xl text-xs font-black transition-all flex items-center gap-2 ${
                   activeTab === t.id
-                    ? 'bg-[#0284C7] dark:bg-[#00F2FE] text-white dark:text-slate-950 shadow-[0_0_15px_rgba(0,242,254,0.4)]'
-                    : 'bg-slate-100 dark:bg-[#0A0F1D] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-[#0284C7] dark:hover:border-[#00F2FE]'
+                    ? 'bg-[#0F4C5C] dark:bg-[#4FD1C5] text-white dark:text-[#061417] shadow-[0_0_15px_rgba(79,209,197,0.4)]'
+                    : 'bg-stone-100 dark:bg-[#0B1F24] border border-stone-200 dark:border-[#1B3B44] text-[#1D353A] dark:text-[#E3E8E6] hover:border-[#0F4C5C] dark:hover:border-[#4FD1C5]'
                 }`}
               >
                 <Icon className="w-4 h-4" />

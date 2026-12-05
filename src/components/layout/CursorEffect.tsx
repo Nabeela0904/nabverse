@@ -84,7 +84,7 @@ export const CursorEffect: React.FC = () => {
           left: `${position.x}px`,
           top: `${position.y}px`,
           transform: `translate(-50%, -50%) scale(${isClicked ? 0.8 : isHovering ? 1.5 : 1})`,
-          backgroundColor: isHovering ? '#8A2BE2' : '#00F2FE',
+          backgroundColor: isHovering ? '#E2C98A' : '#4FD1C5',
         }}
       />
       <div
@@ -93,7 +93,7 @@ export const CursorEffect: React.FC = () => {
           left: `${ringPosition.x}px`,
           top: `${ringPosition.y}px`,
           transform: `translate(-50%, -50%) scale(${isClicked ? 1.2 : isHovering ? 1.8 : 1})`,
-          borderColor: isHovering ? 'rgba(138, 43, 226, 0.6)' : 'rgba(0, 242, 254, 0.4)',
+          borderColor: isHovering ? 'rgba(243, 229, 195, 0.6)' : 'rgba(79, 209, 197, 0.4)',
           width: isHovering ? '50px' : '40px',
           height: isHovering ? '50px' : '40px',
         }}

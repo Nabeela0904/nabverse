@@ -35,7 +35,7 @@ export const InteractiveBiDemo: React.FC = () => {
     { category: 'Marketing', value: 15 },
     { category: 'Software/Cloud', value: 10 },
   ];
-  const COLORS = ['#38bdf8', '#818cf8', '#c084fc', '#34d399'];
+  const COLORS = ['#4FD1C5', '#F3E5C3', '#E89973', '#34D399'];
 
   // Inventory Data
   const inventoryData = [
@@ -81,19 +81,19 @@ FROM warehouse_inventory;`
   };
 
   return (
-    <div className="bg-white dark:bg-[#0F172A] rounded-3xl p-6 md:p-10 border border-slate-200 dark:border-slate-800 relative overflow-hidden">
+    <div className="bg-white dark:bg-[#102930] rounded-3xl p-6 md:p-10 border border-stone-200 dark:border-[#1B3B44] relative overflow-hidden">
       {/* Header Controls */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-cyan-500/10 text-[#0284C7] dark:text-[#00F2FE] border border-[#0284C7]/30 dark:border-[#00F2FE]/30">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-500/10 text-[#0F4C5C] dark:text-[#4FD1C5] border border-[#0F4C5C]/30 dark:border-[#4FD1C5]/30">
               Live BI Engine Sandbox
             </span>
-            <span className="text-xs text-slate-600 dark:text-slate-400 flex items-center gap-1">
-              <RefreshCw className="w-3 h-3 animate-spin text-[#0284C7] dark:text-[#00F2FE]" /> Real-Time SQL Sync
+            <span className="text-xs text-[#4F686D] dark:text-[#94B0B3] flex items-center gap-1">
+              <RefreshCw className="w-3 h-3 animate-spin text-[#0F4C5C] dark:text-[#4FD1C5]" /> Real-Time SQL Sync
             </span>
           </div>
-          <h3 className="text-2xl font-bold text-slate-950 dark:text-white font-heading">Interactive Business Intelligence Command Suite</h3>
+          <h3 className="text-2xl font-bold text-[#0A1E22] dark:text-white font-heading">Interactive Business Intelligence Command Suite</h3>
         </div>
 
         {/* Filters */}
@@ -102,23 +102,23 @@ FROM warehouse_inventory;`
             onClick={() => setShowSql(!showSql)}
             className={`px-3 py-1.5 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition-all ${
               showSql
-                ? 'bg-amber-500/20 border-amber-400 text-amber-600 dark:text-amber-300'
-                : 'bg-slate-100 dark:bg-[#0A0F1D] border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-slate-200'
+                ? 'bg-teal-500/20 border-teal-400 text-teal-800 dark:text-[#F3E5C3]'
+                : 'bg-stone-100 dark:bg-[#0B1F24] border-stone-200 dark:border-[#1B3B44] text-[#4F686D] dark:text-[#94B0B3] hover:text-[#0A1E22] dark:hover:text-stone-200'
             }`}
           >
             <Code2 className="w-3.5 h-3.5" />
             {showSql ? 'Hide SQL Query' : 'Inspect SQL'}
           </button>
 
-          <div className="flex items-center bg-slate-100 dark:bg-[#0A0F1D] border border-slate-200 dark:border-slate-800 rounded-xl p-1 text-xs">
+          <div className="flex items-center bg-stone-100 dark:bg-[#0B1F24] border border-stone-200 dark:border-[#1B3B44] rounded-xl p-1 text-xs">
             {(['sales', 'hr', 'finance', 'inventory'] as const).map(tab => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
                 className={`px-3 py-1.5 rounded-lg font-medium capitalize transition-all ${
                   activeTab === tab
-                    ? 'bg-cyan-600 dark:bg-cyan-500 text-white dark:text-slate-950 font-bold shadow-md'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-slate-200'
+                    ? 'bg-teal-800 dark:bg-teal-500 text-white dark:text-[#061417] font-bold shadow-md'
+                    : 'text-[#4F686D] dark:text-[#94B0B3] hover:text-[#0A1E22] dark:hover:text-stone-200'
                 }`}
               >
                 {tab}
@@ -130,8 +130,8 @@ FROM warehouse_inventory;`
 
       {/* SQL Query Inspector */}
       {showSql && (
-        <div className="mb-6 p-4 rounded-2xl bg-slate-900 dark:bg-slate-950 border border-amber-500/30 text-amber-300 font-mono text-xs overflow-x-auto">
-          <div className="flex justify-between items-center mb-2 pb-2 border-b border-slate-800 text-slate-400 font-sans text-xs">
+        <div className="mb-6 p-4 rounded-2xl bg-[#0B1F24] dark:bg-[#040E10] border border-teal-500/30 text-[#F3E5C3] font-mono text-xs overflow-x-auto">
+          <div className="flex justify-between items-center mb-2 pb-2 border-b border-stone-800 text-stone-400 font-sans text-xs">
             <span>Executed SQL Query (PostgreSQL / Snowflake Engine)</span>
             <span className="text-emerald-400 font-mono">Status: 200 OK (Execution Time: 14ms)</span>
           </div>
@@ -143,25 +143,25 @@ FROM warehouse_inventory;`
       {activeTab === 'sales' && (
         <div className="space-y-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="p-4 rounded-2xl bg-slate-100 dark:bg-[#0A0F1D] border border-slate-200 dark:border-slate-800">
-              <span className="text-xs text-slate-600 dark:text-slate-400 block mb-1">Total YTD Revenue</span>
-              <span className="text-2xl font-bold text-[#0284C7] dark:text-[#00F2FE] font-heading">{formatPrice(371000)}</span>
+            <div className="p-4 rounded-2xl bg-stone-100 dark:bg-[#0B1F24] border border-stone-200 dark:border-[#1B3B44]">
+              <span className="text-xs text-[#4F686D] dark:text-[#94B0B3] block mb-1">Total YTD Revenue</span>
+              <span className="text-2xl font-bold text-[#0F4C5C] dark:text-[#4FD1C5] font-heading">{formatPrice(371000)}</span>
               <span className="text-xs text-emerald-600 dark:text-emerald-400 block mt-1">+24.5% vs 2025</span>
             </div>
-            <div className="p-4 rounded-2xl bg-slate-100 dark:bg-[#0A0F1D] border border-slate-200 dark:border-slate-800">
-              <span className="text-xs text-slate-600 dark:text-slate-400 block mb-1">Avg Deal Size</span>
-              <span className="text-2xl font-bold text-slate-950 dark:text-white font-heading">{formatPrice(14500)}</span>
-              <span className="text-xs text-[#0284C7] dark:text-[#00F2FE] block mt-1">+12% vs target</span>
+            <div className="p-4 rounded-2xl bg-stone-100 dark:bg-[#0B1F24] border border-stone-200 dark:border-[#1B3B44]">
+              <span className="text-xs text-[#4F686D] dark:text-[#94B0B3] block mb-1">Avg Deal Size</span>
+              <span className="text-2xl font-bold text-[#0A1E22] dark:text-white font-heading">{formatPrice(14500)}</span>
+              <span className="text-xs text-[#0F4C5C] dark:text-[#4FD1C5] block mt-1">+12% vs target</span>
             </div>
-            <div className="p-4 rounded-2xl bg-slate-100 dark:bg-[#0A0F1D] border border-slate-200 dark:border-slate-800">
-              <span className="text-xs text-slate-600 dark:text-slate-400 block mb-1">Quota Attainment</span>
-              <span className="text-2xl font-bold text-slate-950 dark:text-white font-heading">140%</span>
+            <div className="p-4 rounded-2xl bg-stone-100 dark:bg-[#0B1F24] border border-stone-200 dark:border-[#1B3B44]">
+              <span className="text-xs text-[#4F686D] dark:text-[#94B0B3] block mb-1">Quota Attainment</span>
+              <span className="text-2xl font-bold text-[#0A1E22] dark:text-white font-heading">140%</span>
               <span className="text-xs text-emerald-600 dark:text-emerald-400 block mt-1">Tier 1 Target</span>
             </div>
-            <div className="p-4 rounded-2xl bg-slate-100 dark:bg-[#0A0F1D] border border-slate-200 dark:border-slate-800">
-              <span className="text-xs text-slate-600 dark:text-slate-400 block mb-1">Win Rate</span>
-              <span className="text-2xl font-bold text-slate-950 dark:text-white font-heading">38.4%</span>
-              <span className="text-xs text-[#6D28D9] dark:text-[#C084FC] block mt-1">+5.2% YoY</span>
+            <div className="p-4 rounded-2xl bg-stone-100 dark:bg-[#0B1F24] border border-stone-200 dark:border-[#1B3B44]">
+              <span className="text-xs text-[#4F686D] dark:text-[#94B0B3] block mb-1">Win Rate</span>
+              <span className="text-2xl font-bold text-[#0A1E22] dark:text-white font-heading">38.4%</span>
+              <span className="text-xs text-[#8B6B2E] dark:text-[#F3E5C3] block mt-1">+5.2% YoY</span>
             </div>
           </div>
 
@@ -171,26 +171,26 @@ FROM warehouse_inventory;`
                 <AreaChart data={salesData} margin={{ top: 10, right: 10, left: 10, bottom: 0 }}>
                   <defs>
                     <linearGradient id="colorRev" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#0284C7" stopOpacity={0.4} />
-                      <stop offset="95%" stopColor="#0284C7" stopOpacity={0} />
+                      <stop offset="5%" stopColor="#0F4C5C" stopOpacity={0.4} />
+                      <stop offset="95%" stopColor="#0F4C5C" stopOpacity={0} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="month" stroke="#64748b" />
-                  <YAxis stroke="#64748b" tickFormatter={(v) => formatPrice(v)} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#DDD8CC" />
+                  <XAxis dataKey="month" stroke="#648287" />
+                  <YAxis stroke="#648287" tickFormatter={(v) => formatPrice(v)} />
                   <Tooltip
-                    labelStyle={{ color: '#00F2FE', fontWeight: '800', fontSize: '13px', marginBottom: '4px' }}
-                    itemStyle={{ color: '#38bdf8', fontWeight: '700', fontSize: '12px' }}
+                    labelStyle={{ color: '#4FD1C5', fontWeight: '800', fontSize: '13px', marginBottom: '4px' }}
+                    itemStyle={{ color: '#99F6E4', fontWeight: '700', fontSize: '12px' }}
                     contentStyle={{
-                      backgroundColor: '#0A0F1D',
-                      borderColor: '#0284C7',
+                      backgroundColor: '#0B1F24',
+                      borderColor: '#2DD4BF',
                       borderRadius: '12px',
                       boxShadow: '0 10px 25px rgba(0,0,0,0.5)',
                       padding: '10px 14px'
                     }}
                     formatter={(val: any) => [formatPrice(Number(val)), 'Revenue']}
                   />
-                  <Area type="monotone" dataKey="revenue" stroke="#0284C7" strokeWidth={3} fillOpacity={1} fill="url(#colorRev)" />
+                  <Area type="monotone" dataKey="revenue" stroke="#2DD4BF" strokeWidth={3} fillOpacity={1} fill="url(#colorRev)" />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
@@ -201,21 +201,21 @@ FROM warehouse_inventory;`
       {activeTab === 'hr' && (
         <div className="space-y-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="p-4 rounded-2xl bg-slate-100 dark:bg-[#0A0F1D] border border-slate-200 dark:border-slate-800">
-              <span className="text-xs text-slate-600 dark:text-slate-400 block mb-1">Total Headcount</span>
-              <span className="text-2xl font-bold text-slate-950 dark:text-white font-heading">120 Staff</span>
+            <div className="p-4 rounded-2xl bg-stone-100 dark:bg-[#0B1F24] border border-stone-200 dark:border-[#1B3B44]">
+              <span className="text-xs text-[#4F686D] dark:text-[#94B0B3] block mb-1">Total Headcount</span>
+              <span className="text-2xl font-bold text-[#0A1E22] dark:text-white font-heading">120 Staff</span>
             </div>
-            <div className="p-4 rounded-2xl bg-slate-100 dark:bg-[#0A0F1D] border border-slate-200 dark:border-slate-800">
-              <span className="text-xs text-slate-600 dark:text-slate-400 block mb-1">Retention Rate</span>
+            <div className="p-4 rounded-2xl bg-stone-100 dark:bg-[#0B1F24] border border-stone-200 dark:border-[#1B3B44]">
+              <span className="text-xs text-[#4F686D] dark:text-[#94B0B3] block mb-1">Retention Rate</span>
               <span className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 font-heading">94.2%</span>
             </div>
-            <div className="p-4 rounded-2xl bg-slate-100 dark:bg-[#0A0F1D] border border-slate-200 dark:border-slate-800">
-              <span className="text-xs text-slate-600 dark:text-slate-400 block mb-1">Avg Tenure</span>
-              <span className="text-2xl font-bold text-slate-950 dark:text-white font-heading">3.4 Years</span>
+            <div className="p-4 rounded-2xl bg-stone-100 dark:bg-[#0B1F24] border border-stone-200 dark:border-[#1B3B44]">
+              <span className="text-xs text-[#4F686D] dark:text-[#94B0B3] block mb-1">Avg Tenure</span>
+              <span className="text-2xl font-bold text-[#0A1E22] dark:text-white font-heading">3.4 Years</span>
             </div>
-            <div className="p-4 rounded-2xl bg-slate-100 dark:bg-[#0A0F1D] border border-slate-200 dark:border-slate-800">
-              <span className="text-xs text-slate-600 dark:text-slate-400 block mb-1">Open Roles</span>
-              <span className="text-2xl font-bold text-[#6D28D9] dark:text-[#C084FC] font-heading">8 Active</span>
+            <div className="p-4 rounded-2xl bg-stone-100 dark:bg-[#0B1F24] border border-stone-200 dark:border-[#1B3B44]">
+              <span className="text-xs text-[#4F686D] dark:text-[#94B0B3] block mb-1">Open Roles</span>
+              <span className="text-2xl font-bold text-[#8B6B2E] dark:text-[#F3E5C3] font-heading">8 Active</span>
             </div>
           </div>
 
@@ -223,11 +223,11 @@ FROM warehouse_inventory;`
             <div className="min-w-[300px] h-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={hrData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="dept" stroke="#64748b" />
-                  <YAxis stroke="#64748b" domain={[70, 100]} />
-                  <Tooltip contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: '12px' }} />
-                  <Bar dataKey="retention" fill="#8b5cf6" radius={[8, 8, 0, 0]} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#DDD8CC" />
+                  <XAxis dataKey="dept" stroke="#648287" />
+                  <YAxis stroke="#648287" domain={[70, 100]} />
+                  <Tooltip contentStyle={{ backgroundColor: '#102930', borderColor: '#1B3B44', borderRadius: '12px' }} />
+                  <Bar dataKey="retention" fill="#E2C98A" radius={[8, 8, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -245,20 +245,20 @@ FROM warehouse_inventory;`
                     <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                   ))}
                 </Pie>
-                <Tooltip contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: '12px' }} />
+                <Tooltip contentStyle={{ backgroundColor: '#102930', borderColor: '#1B3B44', borderRadius: '12px' }} />
               </PieChart>
             </ResponsiveContainer>
           </div>
 
           <div className="space-y-3">
-            <h4 className="text-lg font-bold text-slate-950 dark:text-white font-heading mb-2">Q2 Operating Expense Distribution</h4>
+            <h4 className="text-lg font-bold text-[#0A1E22] dark:text-white font-heading mb-2">Q2 Operating Expense Distribution</h4>
             {financeData.map((item, idx) => (
-              <div key={item.category} className="flex justify-between items-center p-3 rounded-xl bg-slate-100 dark:bg-[#0A0F1D] border border-slate-200 dark:border-slate-800">
+              <div key={item.category} className="flex justify-between items-center p-3 rounded-xl bg-stone-100 dark:bg-[#0B1F24] border border-stone-200 dark:border-[#1B3B44]">
                 <div className="flex items-center gap-2">
                   <div className="w-3 h-3 rounded-full" style={{ backgroundColor: COLORS[idx] }} />
-                  <span className="text-sm font-medium text-slate-800 dark:text-slate-200">{item.category}</span>
+                  <span className="text-sm font-medium text-[#1D353A] dark:text-[#E3E8E6]">{item.category}</span>
                 </div>
-                <span className="text-sm font-bold text-slate-950 dark:text-white">{item.value}%</span>
+                <span className="text-sm font-bold text-[#0A1E22] dark:text-white">{item.value}%</span>
               </div>
             ))}
           </div>
@@ -268,8 +268,8 @@ FROM warehouse_inventory;`
       {activeTab === 'inventory' && (
         <div className="space-y-4">
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs text-slate-800 dark:text-slate-200">
-              <thead className="bg-slate-100 dark:bg-[#0A0F1D] text-slate-600 dark:text-slate-400 uppercase font-semibold border-b border-slate-200 dark:border-slate-800">
+            <table className="w-full text-left text-xs text-[#1D353A] dark:text-[#E3E8E6]">
+              <thead className="bg-stone-100 dark:bg-[#0B1F24] text-[#4F686D] dark:text-[#94B0B3] uppercase font-semibold border-b border-stone-200 dark:border-[#1B3B44]">
                 <tr>
                   <th className="p-3">SKU Code</th>
                   <th className="p-3">Stock Units</th>
@@ -277,18 +277,18 @@ FROM warehouse_inventory;`
                   <th className="p-3">System Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60">
+              <tbody className="divide-y divide-stone-200 dark:divide-[#1B3B44]/60">
                 {inventoryData.map(item => (
-                  <tr key={item.item} className="hover:bg-slate-100/60 dark:hover:bg-slate-900/40">
-                    <td className="p-3 font-mono font-bold text-slate-950 dark:text-white">{item.item}</td>
+                  <tr key={item.item} className="hover:bg-stone-100/60 dark:hover:bg-[#0B1F24]/40">
+                    <td className="p-3 font-mono font-bold text-[#0A1E22] dark:text-white">{item.item}</td>
                     <td className="p-3 font-semibold">{item.stock} Units</td>
-                    <td className="p-3 text-slate-600 dark:text-slate-400">{item.reorderPoint} Units</td>
+                    <td className="p-3 text-[#4F686D] dark:text-[#94B0B3]">{item.reorderPoint} Units</td>
                     <td className="p-3">
                       <span className={`px-2.5 py-1 rounded-full text-[11px] font-semibold ${
                         item.status.includes('Critical')
-                          ? 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/30'
+                          ? 'bg-orange-500/10 text-orange-600 dark:text-orange-400 border border-orange-500/30'
                           : item.status.includes('Low')
-                          ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/30'
+                          ? 'bg-teal-500/10 text-teal-800 dark:text-teal-300 border border-teal-500/30'
                           : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30'
                       }`}>
                         {item.status}
