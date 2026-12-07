@@ -19,7 +19,7 @@ export const PortfolioOverview: React.FC = () => {
     : PORTFOLIO_PROJECTS.filter(p => p.category === filter);
 
   return (
-    <div className="container-custom pt-28 sm:pt-36 md:pt-44 pb-16 sm:pb-24 space-y-12 sm:space-y-16">
+    <div className="container-custom pt-32 sm:pt-36 md:pt-44 pb-16 sm:pb-24 space-y-12 sm:space-y-16">
       {/* Header */}
       <div className="text-center space-y-4 max-w-3xl mx-auto">
         <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#0F4C5C]/40 dark:border-[#4FD1C5]/40 bg-teal-500/15 text-[#0F4C5C] dark:text-[#4FD1C5] text-xs font-extrabold uppercase tracking-widest backdrop-blur-md shadow-[0_0_15px_rgba(79,209,197,0.2)]">

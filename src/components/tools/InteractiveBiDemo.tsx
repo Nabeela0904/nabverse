@@ -110,7 +110,7 @@ FROM warehouse_inventory;`
             {showSql ? 'Hide SQL Query' : 'Inspect SQL'}
           </button>
 
-          <div className="flex items-center bg-stone-100 dark:bg-[#0B1F24] border border-stone-200 dark:border-[#1B3B44] rounded-xl p-1 text-xs">
+          <div className="flex flex-wrap items-center bg-stone-100 dark:bg-[#0B1F24] border border-stone-200 dark:border-[#1B3B44] rounded-xl p-1 text-xs gap-1">
             {(['sales', 'hr', 'finance', 'inventory'] as const).map(tab => (
               <button
                 key={tab}

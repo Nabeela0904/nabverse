@@ -4,15 +4,37 @@ interface LiveBackgroundProps {
   isDark: boolean;
 }
 
+interface BokehPearl {
+  x: number;
+  y: number;
+  vy: number;
+  radius: number;
+  phase: number;
+  phaseSpeed: number;
+  swayAmp: number;
+  alpha: number;
+  colorIndex: number;
+}
+
+interface SilkRibbon {
+  yRatio: number;
+  amplitude: number;
+  wavelength: number;
+  speed: number;
+  thickness: number;
+  phaseOffset: number;
+  colorIndex: number;
+}
+
 /**
- * Full-viewport 3D Rippling Wave Matrix live background rendered on a retina HTML5 canvas
- * with subtle Midnight Peacock & Champagne Pearl aurora depth, optimized for phones, tablets, and desktops.
+ * Full-viewport Bioluminescent Deep-Sea Silk Ribbons & Bokeh Pearls live background
+ * tuned for Midnight Peacock & Champagne Pearl across phones, tablets, and desktops.
  */
 export const LiveBackground: React.FC<LiveBackgroundProps> = ({ isDark }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const pointerRef = useRef<{ nx: number; ny: number; active: boolean; strength: number }>({
-    nx: 0.5,
-    ny: 0.5,
+  const pointerRef = useRef<{ x: number; y: number; active: boolean; strength: number }>({
+    x: 0,
+    y: 0,
     active: false,
     strength: 0,
   });
@@ -29,6 +51,18 @@ export const LiveBackground: React.FC<LiveBackgroundProps> = ({ isDark }) => {
     let animationId = 0;
     let time = 0;
 
+    const palette = isDark
+      ? [
+          { r: 79, g: 209, b: 197 },  // Luminous Sea-Glass
+          { r: 243, g: 229, b: 195 }, // Champagne Pearl
+          { r: 232, g: 153, b: 115 }, // Warm Copper
+        ]
+      : [
+          { r: 15, g: 76, b: 92 },    // Deep Peacock
+          { r: 154, g: 123, b: 62 },  // Antique Brass
+          { r: 184, g: 82, b: 46 },   // Terracotta Copper
+        ];
+
     const applyCanvasSize = (nextW: number, nextH: number) => {
       const isMobile = nextW < 640;
       const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
@@ -43,17 +77,44 @@ export const LiveBackground: React.FC<LiveBackgroundProps> = ({ isDark }) => {
 
     applyCanvasSize(window.innerWidth, window.innerHeight);
 
+    const ribbons: SilkRibbon[] = [
+      { yRatio: 0.24, amplitude: 38, wavelength: 0.0026, speed: 0.42, thickness: 95, phaseOffset: 0.0, colorIndex: 0 },
+      { yRatio: 0.44, amplitude: 48, wavelength: 0.0021, speed: -0.34, thickness: 120, phaseOffset: 1.7, colorIndex: 1 },
+      { yRatio: 0.65, amplitude: 42, wavelength: 0.0028, speed: 0.3, thickness: 105, phaseOffset: 3.1, colorIndex: 0 },
+      { yRatio: 0.82, amplitude: 34, wavelength: 0.0023, speed: -0.26, thickness: 85, phaseOffset: 4.5, colorIndex: 2 },
+    ];
+
+    const pearlCount = width < 640 ? 18 : width < 1024 ? 26 : 34;
+    const pearls: BokehPearl[] = Array.from({ length: pearlCount }, (_, idx) => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vy: 0.14 + Math.random() * 0.28,
+      radius: (width < 640 ? 3.5 : 4.5) + Math.random() * (width < 640 ? 11 : 17),
+      phase: Math.random() * Math.PI * 2,
+      phaseSpeed: 0.01 + Math.random() * 0.015,
+      swayAmp: 0.16 + Math.random() * 0.24,
+      alpha: isDark ? 0.12 + Math.random() * 0.24 : 0.08 + Math.random() * 0.16,
+      colorIndex: idx % palette.length,
+    }));
+
     const handleResize = () => {
       const nextW = window.innerWidth;
       const nextH = window.innerHeight;
-      // Ignore mobile browser URL-bar height changes during vertical scroll
       if (nextW === width && Math.abs(nextH - height) < 140) return;
+
+      const prevW = width || 1;
+      const prevH = height || 1;
       applyCanvasSize(nextW, nextH);
+
+      for (const p of pearls) {
+        p.x = (p.x / prevW) * nextW;
+        p.y = (p.y / prevH) * nextH;
+      }
     };
 
     const handleMouseMove = (e: MouseEvent) => {
-      pointerRef.current.nx = e.clientX / (width || 1);
-      pointerRef.current.ny = e.clientY / (height || 1);
+      pointerRef.current.x = e.clientX;
+      pointerRef.current.y = e.clientY;
       pointerRef.current.active = true;
     };
 
@@ -63,8 +124,8 @@ export const LiveBackground: React.FC<LiveBackgroundProps> = ({ isDark }) => {
 
     const handleTouch = (e: TouchEvent) => {
       if (e.touches.length > 0) {
-        pointerRef.current.nx = e.touches[0].clientX / (width || 1);
-        pointerRef.current.ny = e.touches[0].clientY / (height || 1);
+        pointerRef.current.x = e.touches[0].clientX;
+        pointerRef.current.y = e.touches[0].clientY;
         pointerRef.current.active = true;
       }
     };
@@ -80,6 +141,81 @@ export const LiveBackground: React.FC<LiveBackgroundProps> = ({ isDark }) => {
     window.addEventListener('touchmove', handleTouch, { passive: true });
     window.addEventListener('touchend', handleTouchEnd, { passive: true });
 
+    const drawRibbon = (ribbon: SilkRibbon, pointerStrength: number) => {
+      const c = palette[ribbon.colorIndex];
+      const baseY = height * ribbon.yRatio;
+      const isPhone = width < 640;
+      const step = isPhone ? 22 : 28;
+      const ampScale = isPhone ? 0.72 : 1;
+      const bandThickness = ribbon.thickness * (isPhone ? 0.75 : 1);
+
+      const topPoints: Array<{ x: number; y: number }> = [];
+      const bottomPoints: Array<{ x: number; y: number }> = [];
+
+      for (let x = -step; x <= width + step * 2; x += step) {
+        const wave1 = Math.sin(x * ribbon.wavelength + time * ribbon.speed + ribbon.phaseOffset);
+        const wave2 = Math.cos(x * ribbon.wavelength * 0.58 - time * ribbon.speed * 0.7 + ribbon.phaseOffset);
+
+        let pointerLift = 0;
+        if (pointerStrength > 0.02) {
+          const dx = x - pointerRef.current.x;
+          const dy = baseY - pointerRef.current.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 240) {
+            pointerLift = -Math.cos((dist / 240) * (Math.PI / 2)) * 28 * pointerStrength;
+          }
+        }
+
+        const crestY = baseY + (wave1 * 0.7 + wave2 * 0.45) * ribbon.amplitude * ampScale + pointerLift;
+        const thicknessMod = bandThickness * (0.72 + 0.28 * Math.sin(x * ribbon.wavelength * 0.9 + time * 0.6));
+
+        topPoints.push({ x, y: crestY });
+        bottomPoints.push({ x, y: crestY + thicknessMod });
+      }
+
+      // 1. Translucent silk ribbon body
+      const grad = ctx.createLinearGradient(0, baseY - ribbon.amplitude, 0, baseY + bandThickness + ribbon.amplitude);
+      const bodyAlpha = isDark ? 0.11 : 0.07;
+      grad.addColorStop(0, `rgba(${c.r}, ${c.g}, ${c.b}, ${bodyAlpha * 1.45})`);
+      grad.addColorStop(0.45, `rgba(${c.r}, ${c.g}, ${c.b}, ${bodyAlpha * 0.75})`);
+      grad.addColorStop(1, `rgba(${c.r}, ${c.g}, ${c.b}, 0)`);
+
+      ctx.beginPath();
+      ctx.moveTo(topPoints[0].x, topPoints[0].y);
+      for (let i = 1; i < topPoints.length; i++) {
+        const prev = topPoints[i - 1];
+        const curr = topPoints[i];
+        ctx.quadraticCurveTo(prev.x, prev.y, (prev.x + curr.x) * 0.5, (prev.y + curr.y) * 0.5);
+      }
+      for (let i = bottomPoints.length - 1; i >= 0; i--) {
+        const pt = bottomPoints[i];
+        ctx.lineTo(pt.x, pt.y);
+      }
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // 2. Bioluminescent silk rim shimmer along the upper crest
+      const rimGrad = ctx.createLinearGradient(0, 0, width, 0);
+      const rimAlpha = isDark ? 0.28 : 0.16;
+      rimGrad.addColorStop(0, `rgba(${c.r}, ${c.g}, ${c.b}, 0)`);
+      rimGrad.addColorStop(0.25, `rgba(${c.r}, ${c.g}, ${c.b}, ${rimAlpha})`);
+      rimGrad.addColorStop(0.55, isDark ? `rgba(243, 229, 195, ${rimAlpha * 1.15})` : `rgba(154, 123, 62, ${rimAlpha})`);
+      rimGrad.addColorStop(0.8, `rgba(${c.r}, ${c.g}, ${c.b}, ${rimAlpha * 0.85})`);
+      rimGrad.addColorStop(1, `rgba(${c.r}, ${c.g}, ${c.b}, 0)`);
+
+      ctx.beginPath();
+      ctx.moveTo(topPoints[0].x, topPoints[0].y);
+      for (let i = 1; i < topPoints.length; i++) {
+        const prev = topPoints[i - 1];
+        const curr = topPoints[i];
+        ctx.quadraticCurveTo(prev.x, prev.y, (prev.x + curr.x) * 0.5, (prev.y + curr.y) * 0.5);
+      }
+      ctx.strokeStyle = rimGrad;
+      ctx.lineWidth = isPhone ? 1.1 : 1.4;
+      ctx.stroke();
+    };
+
     const drawFrame = () => {
       ctx.clearRect(0, 0, width, height);
 
@@ -88,138 +224,40 @@ export const LiveBackground: React.FC<LiveBackgroundProps> = ({ isDark }) => {
       }
 
       const pointer = pointerRef.current;
-      const targetStrength = pointer.active ? 1 : 0;
-      pointer.strength += (targetStrength - pointer.strength) * 0.06;
+      pointer.strength += ((pointer.active ? 1 : 0) - pointer.strength) * 0.06;
 
-      const isPhone = width < 640;
-      const isTablet = width >= 640 && width < 1024;
-      const cols = isPhone ? 16 : isTablet ? 26 : 34;
-      const rows = isPhone ? 14 : isTablet ? 18 : 22;
-
-      const fov = isPhone ? 460 : 620;
-      const spacingX = isPhone ? 58 : 74;
-      const spacingZ = isPhone ? 54 : 64;
-      const waveAmp = isPhone ? 24 : 34;
-
-      const centerX = width * 0.5;
-      const horizonY = height * (isPhone ? 0.42 : 0.44);
-      const cameraHeight = isPhone ? 145 : 170;
-
-      // Subtle mouse/touch tilt
-      const tiltX = (pointer.nx - 0.5) * pointer.strength * 45;
-
-      // Precompute projected grid points
-      const projected: Array<Array<{ sx: number; sy: number; scale: number; crest: number; ripple: number }>> =
-        new Array(rows);
-
-      for (let rz = 0; rz < rows; rz++) {
-        projected[rz] = new Array(cols);
-        const zDepth = (rz + 1) * spacingZ;
-        const scale = fov / (fov + zDepth);
-
-        for (let cx = 0; cx < cols; cx++) {
-          const gridX = (cx - (cols - 1) / 2) * spacingX + tiltX * (1 - rz / rows);
-
-          // Multi-harmonic organic wave
-          const w1 = Math.sin(cx * 0.34 + time * 1.15) * Math.cos(rz * 0.32 + time * 0.85);
-          const w2 = Math.sin((cx + rz) * 0.24 - time * 0.95) * 0.55;
-          const w3 = Math.cos(cx * 0.18 - rz * 0.22 + time * 0.6) * 0.35;
-
-          // Interactive pointer / touch ripple
-          let ripple = 0;
-          if (pointer.strength > 0.02) {
-            const normCx = cx / (cols - 1);
-            const normRz = rz / (rows - 1);
-            const dist = Math.hypot(normCx - pointer.nx, normRz - pointer.ny);
-            if (dist < 0.42) {
-              ripple = Math.sin(dist * 24 - time * 5.2) * (1 - dist / 0.42) * pointer.strength;
-            }
-          }
-
-          const elevation = (w1 + w2 + w3) * waveAmp + ripple * 28;
-          const worldY = cameraHeight - elevation;
-
-          const sx = centerX + gridX * scale;
-          const sy = horizonY + worldY * scale;
-          const crest = Math.max(0, Math.min(1, (w1 + w2 + 1.2) / 2.4));
-
-          projected[rz][cx] = { sx, sy, scale, crest, ripple: Math.abs(ripple) };
-        }
+      // Render layered flowing silk ribbons
+      for (const ribbon of ribbons) {
+        drawRibbon(ribbon, pointer.strength);
       }
 
-      // 1. Draw delicate 3D perspective mesh hairlines (back to front)
-      ctx.lineWidth = isPhone ? 0.65 : 0.8;
-      for (let rz = rows - 1; rz >= 0; rz--) {
-        const depthFade = 1 - rz / rows;
-        for (let cx = 0; cx < cols; cx++) {
-          const pt = projected[rz][cx];
-          const baseLineAlpha = (isDark ? 0.14 : 0.09) * depthFade * (0.55 + pt.crest * 0.65);
+      // Render soft drifting champagne & sea-glass bokeh pearls
+      for (const p of pearls) {
+        if (!prefersReducedMotion) {
+          p.phase += p.phaseSpeed;
+          p.y -= p.vy;
+          p.x += Math.sin(p.phase) * p.swayAmp;
 
-          // Connect right neighbor
-          if (cx < cols - 1) {
-            const right = projected[rz][cx + 1];
-            ctx.beginPath();
-            ctx.moveTo(pt.sx, pt.sy);
-            ctx.lineTo(right.sx, right.sy);
-            ctx.strokeStyle = isDark
-              ? pt.crest > 0.62
-                ? `rgba(243, 229, 195, ${baseLineAlpha})`
-                : `rgba(79, 209, 197, ${baseLineAlpha})`
-              : pt.crest > 0.62
-              ? `rgba(154, 123, 62, ${baseLineAlpha})`
-              : `rgba(15, 76, 92, ${baseLineAlpha})`;
-            ctx.stroke();
+          if (p.y < -p.radius * 2) {
+            p.y = height + p.radius * 2;
+            p.x = Math.random() * width;
           }
-
-          // Connect forward neighbor
-          if (rz > 0) {
-            const front = projected[rz - 1][cx];
-            ctx.beginPath();
-            ctx.moveTo(pt.sx, pt.sy);
-            ctx.lineTo(front.sx, front.sy);
-            ctx.strokeStyle = isDark
-              ? `rgba(79, 209, 197, ${baseLineAlpha * 0.85})`
-              : `rgba(15, 76, 92, ${baseLineAlpha * 0.85})`;
-            ctx.stroke();
-          }
+          if (p.x < -p.radius * 2) p.x = width + p.radius * 2;
+          else if (p.x > width + p.radius * 2) p.x = -p.radius * 2;
         }
-      }
 
-      // 2. Draw luminous matrix nodes on wave crests and intersections
-      for (let rz = rows - 1; rz >= 0; rz--) {
-        const depthFade = 1 - rz / rows;
-        for (let cx = 0; cx < cols; cx++) {
-          const pt = projected[rz][cx];
-          if (pt.sx < -20 || pt.sx > width + 20 || pt.sy < -20 || pt.sy > height + 20) continue;
+        const c = palette[p.colorIndex];
+        const pulseAlpha = p.alpha * (0.7 + 0.3 * Math.sin(p.phase * 1.3));
 
-          const nodeRadius = Math.max(0.85, (isPhone ? 2.1 : 2.6) * pt.scale * (0.7 + pt.crest * 0.55));
-          const alpha = (isDark ? 0.34 : 0.24) * depthFade * (0.5 + pt.crest * 0.8) + pt.ripple * 0.25;
+        const bokehGrad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius);
+        bokehGrad.addColorStop(0, `rgba(${c.r}, ${c.g}, ${c.b}, ${pulseAlpha * 0.9})`);
+        bokehGrad.addColorStop(0.55, `rgba(${c.r}, ${c.g}, ${c.b}, ${pulseAlpha * 0.35})`);
+        bokehGrad.addColorStop(1, `rgba(${c.r}, ${c.g}, ${c.b}, 0)`);
 
-          const rgb = isDark
-            ? pt.ripple > 0.28
-              ? '232, 153, 115' // Warm Copper ripple highlight
-              : pt.crest > 0.6
-              ? '243, 229, 195' // Champagne Pearl crest
-              : '79, 209, 197'  // Sea-Glass matrix
-            : pt.ripple > 0.28
-            ? '184, 82, 46'     // Terracotta Copper ripple
-            : pt.crest > 0.6
-            ? '154, 123, 62'    // Antique Brass crest
-            : '15, 76, 92';     // Deep Peacock
-
-          // Soft glow halo on prominent wave crests
-          if (pt.crest > 0.45 || pt.ripple > 0.2) {
-            ctx.beginPath();
-            ctx.arc(pt.sx, pt.sy, nodeRadius * 2.7, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(${rgb}, ${Math.min(0.24, alpha * 0.3)})`;
-            ctx.fill();
-          }
-
-          ctx.beginPath();
-          ctx.arc(pt.sx, pt.sy, nodeRadius, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${rgb}, ${Math.min(0.88, alpha)})`;
-          ctx.fill();
-        }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = bokehGrad;
+        ctx.fill();
       }
 
       if (!prefersReducedMotion && !document.hidden) {
@@ -255,7 +293,7 @@ export const LiveBackground: React.FC<LiveBackgroundProps> = ({ isDark }) => {
       <div className="live-aurora-orb live-aurora-orb-1" />
       <div className="live-aurora-orb live-aurora-orb-2" />
 
-      {/* 3D Rippling Wave Matrix Canvas */}
+      {/* Bioluminescent Deep-Sea Silk Ribbons & Bokeh Pearls Canvas */}
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
     </div>
   );

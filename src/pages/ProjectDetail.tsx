@@ -12,7 +12,7 @@ export const ProjectDetail: React.FC = () => {
   }
 
   return (
-    <div className="container-custom pt-28 sm:pt-36 md:pt-44 pb-16 sm:pb-24 space-y-12 sm:space-y-16">
+    <div className="container-custom pt-32 sm:pt-36 md:pt-44 pb-16 sm:pb-24 space-y-12 sm:space-y-16">
       {/* Back Button */}
       <Link to="/portfolio" className="inline-flex items-center gap-1.5 text-xs font-black text-[#1D353A] dark:text-[#E3E8E6] hover:text-[#0F4C5C] dark:hover:text-[#4FD1C5] transition-colors">
         <ChevronLeft className="w-4 h-4" /> Back to Case Studies

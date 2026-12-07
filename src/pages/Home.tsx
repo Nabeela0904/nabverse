@@ -23,7 +23,7 @@ export const Home: React.FC = () => {
   return (
     <div className="w-full overflow-x-hidden">
       {/* 1. ARCHITECTURAL PERSPECTIVE HERO SECTION */}
-      <section className="relative flex flex-col justify-center items-center pt-28 sm:pt-36 md:pt-[140px] pb-10 sm:pb-24 overflow-hidden hero-perspective-stage">
+      <section className="relative flex flex-col justify-center items-center pt-32 sm:pt-36 md:pt-[140px] pb-10 sm:pb-24 overflow-hidden hero-perspective-stage">
         {/* Diagonal Champagne & Sea-Glass Light Beams */}
         <div
           aria-hidden="true"
