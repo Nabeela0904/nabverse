@@ -82,6 +82,8 @@ export const BookConsultation: React.FC = () => {
   const [submitting, setSubmitting] = useState(false);
   const [bookingError, setBookingError] = useState<string | null>(null);
 
+  const BOOKING_WEB3FORMS_KEY = '9e54856a-026d-4d75-84d8-3cfb9d14d6dc';
+
   const buildBookingFields = () => {
     const { eventDate } = getEventDates();
     const formattedDate = eventDate.toLocaleDateString('en-US', {
@@ -92,13 +94,11 @@ export const BookConsultation: React.FC = () => {
     });
 
     return {
-      'Form Type': '1-on-1 Strategy Session Booking',
-      'Client Name': clientInfo.name,
-      'Client Email': clientInfo.email,
-      'Company / Project': clientInfo.company || 'Not provided',
-      'Scheduled Day': `${selectedDate} (${formattedDate})`,
-      'Scheduled Time': selectedTime,
-      'Project Goals': clientInfo.message || 'Not provided',
+      form_type: '1-on-1 Strategy Session Booking',
+      company: clientInfo.company || 'Not provided',
+      scheduled_day: `${selectedDate} (${formattedDate})`,
+      scheduled_time: selectedTime,
+      message: clientInfo.message || 'Not provided',
     };
   };
 
@@ -110,7 +110,14 @@ export const BookConsultation: React.FC = () => {
     setBookingError(null);
 
     const subject = `New 1:1 Strategy Booking: ${clientInfo.name} (${selectedDate} at ${selectedTime})`;
-    const result = await sendSubmissionToNabverse(subject, clientInfo.email, buildBookingFields());
+    const result = await sendSubmissionToNabverse({
+      accessKey: BOOKING_WEB3FORMS_KEY,
+      fromName: 'NabVerse Booking Engine',
+      subject,
+      senderName: clientInfo.name,
+      senderEmail: clientInfo.email,
+      fields: buildBookingFields(),
+    });
 
     setSubmitting(false);
 
@@ -299,7 +306,11 @@ export const BookConsultation: React.FC = () => {
                     <span>{bookingError}</span>
                   </div>
                   <a
-                    href={buildMailtoFallbackUrl(`New 1:1 Strategy Booking: ${clientInfo.name}`, buildBookingFields())}
+                    href={buildMailtoFallbackUrl(`New 1:1 Strategy Booking: ${clientInfo.name}`, {
+                      name: clientInfo.name,
+                      email: clientInfo.email,
+                      ...buildBookingFields(),
+                    })}
                     className="inline-block underline font-extrabold hover:opacity-80"
                   >
                     Open in your email app to send directly to nabverse8@gmail.com →

@@ -12,6 +12,8 @@ const SERVICE_LABELS: Record<string, string> = {
   'consulting': 'Technical Consulting',
 };
 
+const CONTACT_WEB3FORMS_KEY = '8dc1c8ea-9765-4446-9453-5a73bda26924';
+
 export const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
     name: '',
@@ -27,14 +29,12 @@ export const Contact: React.FC = () => {
   const [submitError, setSubmitError] = useState<string | null>(null);
 
   const buildFields = () => ({
-    'Form Type': 'Studio Contact Inquiry',
-    'Client Name': formData.name,
-    'Client Email': formData.email,
-    'Phone / WhatsApp': formData.phone || 'Not provided',
-    'Company / Brand': formData.company || 'Not provided',
-    'Service Required': SERVICE_LABELS[formData.service] || formData.service,
-    'Target Budget': formData.budget,
-    'Project Details': formData.message || 'Not provided',
+    form_type: 'Studio Contact Inquiry',
+    phone: formData.phone || 'Not provided',
+    company: formData.company || 'Not provided',
+    service: SERVICE_LABELS[formData.service] || formData.service,
+    budget: formData.budget,
+    message: formData.message || 'Not provided',
   });
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -44,8 +44,15 @@ export const Contact: React.FC = () => {
     setSubmitting(true);
     setSubmitError(null);
 
-    const subject = `New NabVerse Studio Inquiry from ${formData.name} (${formData.budget})`;
-    const result = await sendSubmissionToNabverse(subject, formData.email, buildFields());
+    const subject = `New Studio Inquiry from ${formData.name} (${formData.budget})`;
+    const result = await sendSubmissionToNabverse({
+      accessKey: CONTACT_WEB3FORMS_KEY,
+      fromName: 'NabVerse Studio Contact',
+      subject,
+      senderName: formData.name,
+      senderEmail: formData.email,
+      fields: buildFields(),
+    });
 
     setSubmitting(false);
 
@@ -131,8 +138,26 @@ export const Contact: React.FC = () => {
               </div>
               <h3 className="text-2xl sm:text-3xl font-black text-[#0A1E22] dark:text-white font-heading">Inquiry Received Successfully!</h3>
               <p className="text-sm text-[#1D353A] dark:text-[#E3E8E6] font-semibold max-w-md mx-auto">
-                Thank you, {formData.name}. Our senior architects are reviewing your specifications and will get back to you within 2 hours.
+                Thank you, {formData.name}. Your inquiry has been sent directly to <strong className="text-[#0A1E22] dark:text-white">nabverse8@gmail.com</strong>—our senior architects will review your specs and respond within 2 hours.
               </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSubmitted(false);
+                  setFormData({
+                    name: '',
+                    email: '',
+                    phone: '',
+                    company: '',
+                    service: 'custom-website',
+                    budget: '$2,500 - $5,000',
+                    message: ''
+                  });
+                }}
+                className="btn-outline !py-2.5 !px-5 text-xs"
+              >
+                Send Another Inquiry
+              </button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="card bg-white dark:bg-[#102930] rounded-3xl p-5 sm:p-8 md:p-10 border border-stone-200 dark:border-[#1B3B44] space-y-6">
@@ -238,7 +263,11 @@ export const Contact: React.FC = () => {
                     <span>{submitError}</span>
                   </div>
                   <a
-                    href={buildMailtoFallbackUrl(`New NabVerse Studio Inquiry from ${formData.name}`, buildFields())}
+                    href={buildMailtoFallbackUrl(`New Studio Inquiry from ${formData.name}`, {
+                      name: formData.name,
+                      email: formData.email,
+                      ...buildFields(),
+                    })}
                     className="inline-block underline font-extrabold hover:opacity-80"
                   >
                     Open in your email app to send directly to nabverse8@gmail.com →
