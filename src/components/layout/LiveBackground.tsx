@@ -4,28 +4,17 @@ interface LiveBackgroundProps {
   isDark: boolean;
 }
 
-interface Particle {
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  radius: number;
-  baseAlpha: number;
-  phase: number;
-  phaseSpeed: number;
-  colorIndex: number;
-}
-
 /**
- * Full-viewport ambient live background combining GPU-accelerated aurora silk waves
- * and an interactive HTML5 canvas constellation optimized for desktop, tablet, and mobile phones.
+ * Full-viewport 3D Rippling Wave Matrix live background rendered on a retina HTML5 canvas
+ * with subtle Midnight Peacock & Champagne Pearl aurora depth, optimized for phones, tablets, and desktops.
  */
 export const LiveBackground: React.FC<LiveBackgroundProps> = ({ isDark }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const pointerRef = useRef<{ x: number; y: number; active: boolean }>({
-    x: -9999,
-    y: -9999,
+  const pointerRef = useRef<{ nx: number; ny: number; active: boolean; strength: number }>({
+    nx: 0.5,
+    ny: 0.5,
     active: false,
+    strength: 0,
   });
 
   useEffect(() => {
@@ -38,18 +27,7 @@ export const LiveBackground: React.FC<LiveBackgroundProps> = ({ isDark }) => {
     let width = window.innerWidth;
     let height = window.innerHeight;
     let animationId = 0;
-
-    const palette = isDark
-      ? [
-          { r: 79, g: 209, b: 197 },  // Luminous Sea-Glass
-          { r: 243, g: 229, b: 195 }, // Champagne Pearl
-          { r: 232, g: 153, b: 115 }, // Warm Copper
-        ]
-      : [
-          { r: 15, g: 76, b: 92 },    // Deep Peacock
-          { r: 154, g: 123, b: 62 },  // Antique Brass
-          { r: 184, g: 82, b: 46 },   // Terracotta Copper
-        ];
+    let time = 0;
 
     const applyCanvasSize = (nextW: number, nextH: number) => {
       const isMobile = nextW < 640;
@@ -65,37 +43,18 @@ export const LiveBackground: React.FC<LiveBackgroundProps> = ({ isDark }) => {
 
     applyCanvasSize(window.innerWidth, window.innerHeight);
 
-    const particleCount = width < 640 ? 26 : width < 1024 ? 42 : 64;
-    const particles: Particle[] = Array.from({ length: particleCount }, (_, idx) => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.42,
-      vy: -0.15 - Math.random() * 0.35,
-      radius: 1.2 + Math.random() * 2.1,
-      baseAlpha: isDark ? 0.28 + Math.random() * 0.42 : 0.18 + Math.random() * 0.28,
-      phase: Math.random() * Math.PI * 2,
-      phaseSpeed: 0.015 + Math.random() * 0.02,
-      colorIndex: idx % palette.length,
-    }));
-
     const handleResize = () => {
       const nextW = window.innerWidth;
       const nextH = window.innerHeight;
-      // Ignore minor mobile browser address-bar height jitters during vertical scroll
+      // Ignore mobile browser URL-bar height changes during vertical scroll
       if (nextW === width && Math.abs(nextH - height) < 140) return;
-
-      const prevW = width || 1;
-      const prevH = height || 1;
       applyCanvasSize(nextW, nextH);
-
-      for (const p of particles) {
-        p.x = (p.x / prevW) * nextW;
-        p.y = (p.y / prevH) * nextH;
-      }
     };
 
     const handleMouseMove = (e: MouseEvent) => {
-      pointerRef.current = { x: e.clientX, y: e.clientY, active: true };
+      pointerRef.current.nx = e.clientX / (width || 1);
+      pointerRef.current.ny = e.clientY / (height || 1);
+      pointerRef.current.active = true;
     };
 
     const handleMouseLeave = () => {
@@ -104,11 +63,9 @@ export const LiveBackground: React.FC<LiveBackgroundProps> = ({ isDark }) => {
 
     const handleTouch = (e: TouchEvent) => {
       if (e.touches.length > 0) {
-        pointerRef.current = {
-          x: e.touches[0].clientX,
-          y: e.touches[0].clientY,
-          active: true,
-        };
+        pointerRef.current.nx = e.touches[0].clientX / (width || 1);
+        pointerRef.current.ny = e.touches[0].clientY / (height || 1);
+        pointerRef.current.active = true;
       }
     };
 
@@ -126,84 +83,142 @@ export const LiveBackground: React.FC<LiveBackgroundProps> = ({ isDark }) => {
     const drawFrame = () => {
       ctx.clearRect(0, 0, width, height);
 
-      const maxLinkDist = width < 640 ? 96 : 145;
+      if (!prefersReducedMotion) {
+        time += 0.016;
+      }
+
       const pointer = pointerRef.current;
+      const targetStrength = pointer.active ? 1 : 0;
+      pointer.strength += (targetStrength - pointer.strength) * 0.06;
 
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
+      const isPhone = width < 640;
+      const isTablet = width >= 640 && width < 1024;
+      const cols = isPhone ? 16 : isTablet ? 26 : 34;
+      const rows = isPhone ? 14 : isTablet ? 18 : 22;
 
-        if (!prefersReducedMotion) {
-          p.phase += p.phaseSpeed;
-          p.x += p.vx + Math.sin(p.phase) * 0.18;
-          p.y += p.vy;
+      const fov = isPhone ? 460 : 620;
+      const spacingX = isPhone ? 58 : 74;
+      const spacingZ = isPhone ? 54 : 64;
+      const waveAmp = isPhone ? 24 : 34;
 
-          if (pointer.active) {
-            const dx = pointer.x - p.x;
-            const dy = pointer.y - p.y;
-            const distSq = dx * dx + dy * dy;
-            if (distSq > 400 && distSq < 32400) {
-              const force = 0.012 * (1 - Math.sqrt(distSq) / 180);
-              p.x += dx * force * 0.25;
-              p.y += dy * force * 0.25;
+      const centerX = width * 0.5;
+      const horizonY = height * (isPhone ? 0.42 : 0.44);
+      const cameraHeight = isPhone ? 145 : 170;
+
+      // Subtle mouse/touch tilt
+      const tiltX = (pointer.nx - 0.5) * pointer.strength * 45;
+
+      // Precompute projected grid points
+      const projected: Array<Array<{ sx: number; sy: number; scale: number; crest: number; ripple: number }>> =
+        new Array(rows);
+
+      for (let rz = 0; rz < rows; rz++) {
+        projected[rz] = new Array(cols);
+        const zDepth = (rz + 1) * spacingZ;
+        const scale = fov / (fov + zDepth);
+
+        for (let cx = 0; cx < cols; cx++) {
+          const gridX = (cx - (cols - 1) / 2) * spacingX + tiltX * (1 - rz / rows);
+
+          // Multi-harmonic organic wave
+          const w1 = Math.sin(cx * 0.34 + time * 1.15) * Math.cos(rz * 0.32 + time * 0.85);
+          const w2 = Math.sin((cx + rz) * 0.24 - time * 0.95) * 0.55;
+          const w3 = Math.cos(cx * 0.18 - rz * 0.22 + time * 0.6) * 0.35;
+
+          // Interactive pointer / touch ripple
+          let ripple = 0;
+          if (pointer.strength > 0.02) {
+            const normCx = cx / (cols - 1);
+            const normRz = rz / (rows - 1);
+            const dist = Math.hypot(normCx - pointer.nx, normRz - pointer.ny);
+            if (dist < 0.42) {
+              ripple = Math.sin(dist * 24 - time * 5.2) * (1 - dist / 0.42) * pointer.strength;
             }
           }
 
-          if (p.y < -12) {
-            p.y = height + 12;
-            p.x = Math.random() * width;
-          }
-          if (p.x < -12) p.x = width + 12;
-          else if (p.x > width + 12) p.x = -12;
+          const elevation = (w1 + w2 + w3) * waveAmp + ripple * 28;
+          const worldY = cameraHeight - elevation;
+
+          const sx = centerX + gridX * scale;
+          const sy = horizonY + worldY * scale;
+          const crest = Math.max(0, Math.min(1, (w1 + w2 + 1.2) / 2.4));
+
+          projected[rz][cx] = { sx, sy, scale, crest, ripple: Math.abs(ripple) };
         }
+      }
 
-        const c = palette[p.colorIndex];
-        const alpha = p.baseAlpha * (0.72 + 0.28 * Math.sin(p.phase * 1.4));
+      // 1. Draw delicate 3D perspective mesh hairlines (back to front)
+      ctx.lineWidth = isPhone ? 0.65 : 0.8;
+      for (let rz = rows - 1; rz >= 0; rz--) {
+        const depthFade = 1 - rz / rows;
+        for (let cx = 0; cx < cols; cx++) {
+          const pt = projected[rz][cx];
+          const baseLineAlpha = (isDark ? 0.14 : 0.09) * depthFade * (0.55 + pt.crest * 0.65);
 
-        // Soft halo
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius * 2.6, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${c.r}, ${c.g}, ${c.b}, ${alpha * 0.18})`;
-        ctx.fill();
-
-        // Crisp core mote
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${c.r}, ${c.g}, ${c.b}, ${alpha})`;
-        ctx.fill();
-
-        // Filigree constellation links between nearby motes
-        for (let j = i + 1; j < particles.length; j++) {
-          const q = particles[j];
-          const dx = p.x - q.x;
-          const dy = p.y - q.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < maxLinkDist) {
-            const lineAlpha = (1 - dist / maxLinkDist) * (isDark ? 0.14 : 0.1);
+          // Connect right neighbor
+          if (cx < cols - 1) {
+            const right = projected[rz][cx + 1];
             ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = `rgba(${c.r}, ${c.g}, ${c.b}, ${lineAlpha})`;
-            ctx.lineWidth = 0.75;
-            ctx.stroke();
-          }
-        }
-
-        // Interactive cursor / touch link
-        if (pointer.active) {
-          const dx = p.x - pointer.x;
-          const dy = p.y - pointer.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < maxLinkDist * 1.15) {
-            const lineAlpha = (1 - dist / (maxLinkDist * 1.15)) * (isDark ? 0.24 : 0.16);
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(pointer.x, pointer.y);
+            ctx.moveTo(pt.sx, pt.sy);
+            ctx.lineTo(right.sx, right.sy);
             ctx.strokeStyle = isDark
-              ? `rgba(243, 229, 195, ${lineAlpha})`
-              : `rgba(15, 76, 92, ${lineAlpha})`;
-            ctx.lineWidth = 0.85;
+              ? pt.crest > 0.62
+                ? `rgba(243, 229, 195, ${baseLineAlpha})`
+                : `rgba(79, 209, 197, ${baseLineAlpha})`
+              : pt.crest > 0.62
+              ? `rgba(154, 123, 62, ${baseLineAlpha})`
+              : `rgba(15, 76, 92, ${baseLineAlpha})`;
             ctx.stroke();
           }
+
+          // Connect forward neighbor
+          if (rz > 0) {
+            const front = projected[rz - 1][cx];
+            ctx.beginPath();
+            ctx.moveTo(pt.sx, pt.sy);
+            ctx.lineTo(front.sx, front.sy);
+            ctx.strokeStyle = isDark
+              ? `rgba(79, 209, 197, ${baseLineAlpha * 0.85})`
+              : `rgba(15, 76, 92, ${baseLineAlpha * 0.85})`;
+            ctx.stroke();
+          }
+        }
+      }
+
+      // 2. Draw luminous matrix nodes on wave crests and intersections
+      for (let rz = rows - 1; rz >= 0; rz--) {
+        const depthFade = 1 - rz / rows;
+        for (let cx = 0; cx < cols; cx++) {
+          const pt = projected[rz][cx];
+          if (pt.sx < -20 || pt.sx > width + 20 || pt.sy < -20 || pt.sy > height + 20) continue;
+
+          const nodeRadius = Math.max(0.85, (isPhone ? 2.1 : 2.6) * pt.scale * (0.7 + pt.crest * 0.55));
+          const alpha = (isDark ? 0.34 : 0.24) * depthFade * (0.5 + pt.crest * 0.8) + pt.ripple * 0.25;
+
+          const rgb = isDark
+            ? pt.ripple > 0.28
+              ? '232, 153, 115' // Warm Copper ripple highlight
+              : pt.crest > 0.6
+              ? '243, 229, 195' // Champagne Pearl crest
+              : '79, 209, 197'  // Sea-Glass matrix
+            : pt.ripple > 0.28
+            ? '184, 82, 46'     // Terracotta Copper ripple
+            : pt.crest > 0.6
+            ? '154, 123, 62'    // Antique Brass crest
+            : '15, 76, 92';     // Deep Peacock
+
+          // Soft glow halo on prominent wave crests
+          if (pt.crest > 0.45 || pt.ripple > 0.2) {
+            ctx.beginPath();
+            ctx.arc(pt.sx, pt.sy, nodeRadius * 2.7, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${rgb}, ${Math.min(0.24, alpha * 0.3)})`;
+            ctx.fill();
+          }
+
+          ctx.beginPath();
+          ctx.arc(pt.sx, pt.sy, nodeRadius, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${rgb}, ${Math.min(0.88, alpha)})`;
+          ctx.fill();
         }
       }
 
@@ -236,15 +251,11 @@ export const LiveBackground: React.FC<LiveBackgroundProps> = ({ isDark }) => {
 
   return (
     <div aria-hidden="true" className="live-bg-layer select-none">
-      {/* Flowing Aurora Mesh Orbs */}
+      {/* Subtle Ambient Peacock & Champagne Depth */}
       <div className="live-aurora-orb live-aurora-orb-1" />
       <div className="live-aurora-orb live-aurora-orb-2" />
-      <div className="live-aurora-orb live-aurora-orb-3" />
 
-      {/* Diagonal Shimmer Ribbon */}
-      <div className="live-silk-wave" />
-
-      {/* Interactive Constellation & Floating Motes Canvas */}
+      {/* 3D Rippling Wave Matrix Canvas */}
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
     </div>
   );

@@ -1,12 +1,17 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Mail, Phone, CheckCircle2, ShieldCheck, Zap, Globe, Sparkles } from 'lucide-react';
+import { Mail, Phone, CheckCircle2, ShieldCheck, Zap, Globe, Sparkles, ChevronDown } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+  const [openSection, setOpenSection] = useState<'services' | 'tools' | 'support' | null>(null);
   const location = useLocation();
   const isHome = location.pathname === '/';
+
+  const toggleSection = (key: 'services' | 'tools' | 'support') => {
+    setOpenSection((prev) => (prev === key ? null : key));
+  };
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
@@ -82,12 +87,20 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Column 3: Core Services */}
-          <div className="space-y-4">
-            <h4 className="text-xs font-black uppercase tracking-widest font-heading text-[#0F4C5C] dark:text-[#4FD1C5] flex items-center gap-1.5">
+          <div className="space-y-3 sm:space-y-4 border-t border-stone-300/70 dark:border-[#1B3B44]/60 pt-4 sm:border-t-0 sm:pt-0">
+            <button
+              type="button"
+              onClick={() => toggleSection('services')}
+              className="sm:hidden w-full flex items-center justify-between text-xs font-black uppercase tracking-widest font-heading text-[#0F4C5C] dark:text-[#4FD1C5]"
+            >
+              <span className="flex items-center gap-1.5"><Zap className="w-3.5 h-3.5" /> Core Services</span>
+              <ChevronDown className={`w-4 h-4 transition-transform ${openSection === 'services' ? 'rotate-180' : ''}`} />
+            </button>
+            <h4 className="hidden sm:flex text-xs font-black uppercase tracking-widest font-heading text-[#0F4C5C] dark:text-[#4FD1C5] items-center gap-1.5">
               <Zap className="w-3.5 h-3.5" />
               <span>Core Services</span>
             </h4>
-            <ul className="space-y-2.5 text-xs font-bold text-[#1D353A] dark:text-[#CBDADB]">
+            <ul className={`${openSection === 'services' ? 'block' : 'hidden'} sm:block space-y-2.5 text-xs font-bold text-[#1D353A] dark:text-[#CBDADB]`}>
               <li><Link to="/services/custom-website-development" className="hover:text-[#0F4C5C] dark:hover:text-[#4FD1C5] transition-colors">Custom Website Dev</Link></li>
               <li><Link to="/services/web-applications" className="hover:text-[#0F4C5C] dark:hover:text-[#4FD1C5] transition-colors">Web Applications & SaaS</Link></li>
               <li><Link to="/services/power-bi-dashboard-development" className="hover:text-[#0F4C5C] dark:hover:text-[#4FD1C5] transition-colors">Power BI Dashboards</Link></li>
@@ -98,12 +111,20 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Column 4: Interactive Suite */}
-          <div className="space-y-4">
-            <h4 className="text-xs font-black uppercase tracking-widest font-heading text-[#8B6B2E] dark:text-[#F3E5C3] flex items-center gap-1.5">
+          <div className="space-y-3 sm:space-y-4 border-t border-stone-300/70 dark:border-[#1B3B44]/60 pt-4 sm:border-t-0 sm:pt-0">
+            <button
+              type="button"
+              onClick={() => toggleSection('tools')}
+              className="sm:hidden w-full flex items-center justify-between text-xs font-black uppercase tracking-widest font-heading text-[#8B6B2E] dark:text-[#F3E5C3]"
+            >
+              <span className="flex items-center gap-1.5"><Globe className="w-3.5 h-3.5" /> Interactive Tools</span>
+              <ChevronDown className={`w-4 h-4 transition-transform ${openSection === 'tools' ? 'rotate-180' : ''}`} />
+            </button>
+            <h4 className="hidden sm:flex text-xs font-black uppercase tracking-widest font-heading text-[#8B6B2E] dark:text-[#F3E5C3] items-center gap-1.5">
               <Globe className="w-3.5 h-3.5" />
               <span>Interactive Tools</span>
             </h4>
-            <ul className="space-y-2.5 text-xs font-bold text-[#1D353A] dark:text-[#CBDADB]">
+            <ul className={`${openSection === 'tools' ? 'block' : 'hidden'} sm:block space-y-2.5 text-xs font-bold text-[#1D353A] dark:text-[#CBDADB]`}>
               <li><Link to="/tools" className="hover:text-[#8B6B2E] dark:hover:text-[#F3E5C3] transition-colors">Website Cost Calculator</Link></li>
               <li><Link to="/tools" className="hover:text-[#8B6B2E] dark:hover:text-[#F3E5C3] transition-colors">BI Dashboard Estimator</Link></li>
               <li><Link to="/tools" className="hover:text-[#8B6B2E] dark:hover:text-[#F3E5C3] transition-colors">ROI Growth Calculator</Link></li>
@@ -114,12 +135,20 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Column 5: Direct Contact & SLA */}
-          <div className="space-y-4">
-            <h4 className="text-xs font-black uppercase tracking-widest font-heading text-[#B8522E] dark:text-[#E89973] flex items-center gap-1.5">
+          <div className="space-y-3 sm:space-y-4 border-t border-stone-300/70 dark:border-[#1B3B44]/60 pt-4 sm:border-t-0 sm:pt-0">
+            <button
+              type="button"
+              onClick={() => toggleSection('support')}
+              className="sm:hidden w-full flex items-center justify-between text-xs font-black uppercase tracking-widest font-heading text-[#B8522E] dark:text-[#E89973]"
+            >
+              <span className="flex items-center gap-1.5"><ShieldCheck className="w-3.5 h-3.5" /> Direct Support</span>
+              <ChevronDown className={`w-4 h-4 transition-transform ${openSection === 'support' ? 'rotate-180' : ''}`} />
+            </button>
+            <h4 className="hidden sm:flex text-xs font-black uppercase tracking-widest font-heading text-[#B8522E] dark:text-[#E89973] items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>Direct Support</span>
             </h4>
-            <ul className="space-y-3.5 text-xs font-bold text-[#0A1E22] dark:text-white">
+            <ul className={`${openSection === 'support' ? 'block' : 'hidden'} sm:block space-y-3.5 text-xs font-bold text-[#0A1E22] dark:text-white`}>
               <li className="flex items-center gap-2.5">
                 <div className="p-1.5 rounded-lg bg-teal-500/10 text-[#0F4C5C] dark:text-[#4FD1C5]">
                   <Mail className="w-3.5 h-3.5" aria-hidden="true" />

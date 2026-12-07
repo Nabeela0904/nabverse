@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, TrendingUp, BarChart2, Shield, Sparkles, Code, Database, Zap, ChevronDown } from 'lucide-react';
+import { ArrowRight, CheckCircle2, TrendingUp, Code, ChevronDown } from 'lucide-react';
 import { SERVICES_DATA } from '../data/servicesData';
 import { PORTFOLIO_PROJECTS } from '../data/portfolioData';
 import { INDUSTRIES_SERVED, FAQ_ITEMS } from '../data/generalData';
@@ -15,6 +15,7 @@ export const Home: React.FC = () => {
   const { formatPrice } = useCurrency();
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
   const [activeToolTab, setActiveToolTab] = useState<'calculator' | 'bi-demo' | 'roi'>('calculator');
+  const [showMobileTool, setShowMobileTool] = useState(false);
 
   const featuredServices = SERVICES_DATA.slice(0, 6);
   const featuredProjects = PORTFOLIO_PROJECTS.filter((p) => p.featured).slice(0, 4);
@@ -22,7 +23,7 @@ export const Home: React.FC = () => {
   return (
     <div className="w-full overflow-x-hidden">
       {/* 1. ARCHITECTURAL PERSPECTIVE HERO SECTION */}
-      <section className="relative flex flex-col justify-center items-center pt-28 sm:pt-36 md:pt-[140px] pb-16 sm:pb-24 overflow-hidden hero-perspective-stage">
+      <section className="relative flex flex-col justify-center items-center pt-28 sm:pt-36 md:pt-[140px] pb-10 sm:pb-24 overflow-hidden hero-perspective-stage">
         {/* Diagonal Champagne & Sea-Glass Light Beams */}
         <div
           aria-hidden="true"
@@ -36,7 +37,7 @@ export const Home: React.FC = () => {
         {/* Atmospheric Horizon Glow & Mist */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-[32%] h-[1px] opacity-80 pointer-events-none"
+          className="absolute inset-x-0 bottom-[32%] h-[1px] opacity-70 pointer-events-none"
           style={{
             background: 'linear-gradient(90deg, transparent 0%, rgba(79, 209, 197, 0.45) 30%, rgba(243, 229, 195, 0.7) 50%, rgba(232, 153, 115, 0.4) 70%, transparent 100%)',
           }}
@@ -45,9 +46,6 @@ export const Home: React.FC = () => {
           aria-hidden="true"
           className="absolute left-1/2 -translate-x-1/2 bottom-[22%] w-[85%] max-w-4xl h-40 bg-gradient-to-r from-[#4FD1C5]/12 via-[#F3E5C3]/14 to-[#E89973]/10 rounded-full blur-[90px] pointer-events-none"
         />
-
-        {/* 3D Perspective Floor Grid */}
-        <div aria-hidden="true" className="hero-horizon-grid" />
 
         {/* Bottom Seamless Blend */}
         <div
@@ -143,10 +141,25 @@ export const Home: React.FC = () => {
                   <span>Explore Interactive Tools</span>
                 </a>
               </div>
+              {/* Compact Mobile Hero Metric Strip (Phones only) */}
+              <div className="grid grid-cols-3 gap-2 pt-2 sm:hidden">
+                <div className="p-3 rounded-2xl bg-white/90 dark:bg-[#102930]/90 border border-stone-200 dark:border-[#1B3B44] text-center shadow-lg">
+                  <span className="text-sm font-black text-[#0F4C5C] dark:text-[#4FD1C5] font-heading block">$18.4K</span>
+                  <span className="text-[9px] font-bold text-[#4F686D] dark:text-[#94B0B3] uppercase tracking-wider block mt-0.5">+42% Conv.</span>
+                </div>
+                <div className="p-3 rounded-2xl bg-white/90 dark:bg-[#102930]/90 border border-stone-200 dark:border-[#1B3B44] text-center shadow-lg">
+                  <span className="text-sm font-black text-emerald-600 dark:text-[#34D399] font-heading block">98/100</span>
+                  <span className="text-[9px] font-bold text-[#4F686D] dark:text-[#94B0B3] uppercase tracking-wider block mt-0.5">Speed Score</span>
+                </div>
+                <div className="p-3 rounded-2xl bg-white/90 dark:bg-[#102930]/90 border border-stone-200 dark:border-[#1B3B44] text-center shadow-lg">
+                  <span className="text-sm font-black text-[#8B6B2E] dark:text-[#F3E5C3] font-heading block">3.5x</span>
+                  <span className="text-[9px] font-bold text-[#4F686D] dark:text-[#94B0B3] uppercase tracking-wider block mt-0.5">Avg ROI</span>
+                </div>
+              </div>
             </div>
 
-            {/* Right HUD Floating Visual Cards */}
-            <div className="lg:col-span-5 relative h-[340px] sm:h-[380px] md:h-[420px] w-full max-w-[320px] sm:max-w-[420px] md:max-w-[450px] mx-auto flex items-center justify-center select-none overflow-visible">
+            {/* Right HUD Floating Visual Cards (Tablet & Desktop) */}
+            <div className="hidden sm:flex lg:col-span-5 relative h-[380px] md:h-[420px] w-full max-w-[420px] md:max-w-[450px] mx-auto items-center justify-center select-none overflow-visible">
               <div className="absolute w-64 sm:w-80 h-64 sm:h-80 bg-gradient-to-tr from-[#4FD1C5]/30 via-[#E2C98A]/30 to-[#E89973]/20 opacity-40 blur-[70px] sm:blur-[90px] rounded-full pointer-events-none" />
 
               {/* Card 1 */}
@@ -211,16 +224,16 @@ export const Home: React.FC = () => {
       </section>
 
       {/* 2. STATS SECTION */}
-      <section className="py-12 sm:py-16 relative">
+      <section className="py-8 sm:py-16 relative">
         <div className="container-custom">
           <StatsCounter />
         </div>
       </section>
 
       {/* 3. VALUE-FIRST INTERACTIVE TOOLS SUITE */}
-      <section id="interactive-tools" className="py-16 sm:py-24 md:py-28 relative">
+      <section id="interactive-tools" className="py-10 sm:py-24 md:py-28 relative">
         <div className="container-custom">
-          <div className="text-center space-y-3 sm:space-y-4 max-w-3xl mx-auto mb-10 sm:mb-16">
+          <div className="text-center space-y-3 sm:space-y-4 max-w-3xl mx-auto mb-6 sm:mb-16">
             <span className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full border border-[#0F4C5C]/40 dark:border-[#4FD1C5]/40 bg-teal-500/15 text-[#0F4C5C] dark:text-[#4FD1C5] text-[10px] sm:text-xs font-extrabold uppercase tracking-widest backdrop-blur-md shadow-[0_0_15px_rgba(79,209,197,0.2)]">
               <span className="w-2 h-2 rounded-full bg-[#0F4C5C] dark:bg-[#4FD1C5] shadow-[0_0_8px_#4FD1C5]" />
               VALUE-FIRST INTERACTIVE SUITE
@@ -234,10 +247,13 @@ export const Home: React.FC = () => {
             </p>
 
             {/* Tool Tab Controls */}
-            <div className="flex justify-center pt-4 sm:pt-6">
+            <div className="flex justify-center pt-3 sm:pt-6">
               <div className="inline-flex flex-col sm:flex-row bg-stone-100 dark:bg-[#0B1F24] p-1.5 rounded-2xl border border-stone-200 dark:border-[#1B3B44] gap-1.5 shadow-lg w-full sm:w-auto">
                 <button
-                  onClick={() => setActiveToolTab('calculator')}
+                  onClick={() => {
+                    setActiveToolTab('calculator');
+                    setShowMobileTool(true);
+                  }}
                   className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs font-black transition-all ${
                     activeToolTab === 'calculator' ? 'bg-[#0F4C5C] dark:bg-[#4FD1C5] text-white dark:text-[#061417] shadow-[0_0_15px_rgba(79,209,197,0.4)]' : 'text-[#1D353A] dark:text-[#E3E8E6] hover:text-[#0F4C5C] dark:hover:text-white'
                   }`}
@@ -245,7 +261,10 @@ export const Home: React.FC = () => {
                   Website Cost Calculator
                 </button>
                 <button
-                  onClick={() => setActiveToolTab('bi-demo')}
+                  onClick={() => {
+                    setActiveToolTab('bi-demo');
+                    setShowMobileTool(true);
+                  }}
                   className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs font-black transition-all ${
                     activeToolTab === 'bi-demo' ? 'bg-[#8B6B2E] dark:bg-[#E2C98A] text-white dark:text-[#061417] shadow-[0_0_15px_rgba(243,229,195,0.4)]' : 'text-[#1D353A] dark:text-[#E3E8E6] hover:text-[#8B6B2E] dark:hover:text-white'
                   }`}
@@ -253,7 +272,10 @@ export const Home: React.FC = () => {
                   Live BI Sandbox Demo
                 </button>
                 <button
-                  onClick={() => setActiveToolTab('roi')}
+                  onClick={() => {
+                    setActiveToolTab('roi');
+                    setShowMobileTool(true);
+                  }}
                   className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs font-black transition-all ${
                     activeToolTab === 'roi' ? 'bg-emerald-600 dark:bg-[#34D399] text-white dark:text-[#061417] shadow-[0_0_15px_rgba(52,211,153,0.4)]' : 'text-[#1D353A] dark:text-[#E3E8E6] hover:text-emerald-600 dark:hover:text-white'
                   }`}
@@ -262,9 +284,28 @@ export const Home: React.FC = () => {
                 </button>
               </div>
             </div>
+
+            {/* Mobile Expand / Collapse Toggle */}
+            <div className="flex sm:hidden items-center justify-center gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => setShowMobileTool((prev) => !prev)}
+                className="px-4 py-2 rounded-xl bg-white dark:bg-[#102930] border border-stone-200 dark:border-[#1B3B44] text-xs font-extrabold text-[#0F4C5C] dark:text-[#4FD1C5] flex items-center gap-1.5 shadow-sm"
+              >
+                <span>{showMobileTool ? 'Hide Interactive Tool' : 'Tap to Open Selected Tool'}</span>
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${showMobileTool ? 'rotate-180' : ''}`} />
+              </button>
+              <Link
+                to="/tools"
+                className="text-xs font-extrabold text-[#8B6B2E] dark:text-[#F3E5C3] hover:underline flex items-center gap-1"
+              >
+                <span>All 6 Tools</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
           </div>
 
-          <div className="transition-all duration-300">
+          <div className={`transition-all duration-300 ${showMobileTool ? 'block' : 'hidden sm:block'}`}>
             {activeToolTab === 'calculator' && <WebsiteCostCalculator />}
             {activeToolTab === 'bi-demo' && <InteractiveBiDemo />}
             {activeToolTab === 'roi' && <RoiCalculator />}
@@ -273,10 +314,10 @@ export const Home: React.FC = () => {
       </section>
 
       {/* 4. FEATURED CORE SERVICES */}
-      <section className="py-16 sm:py-24 md:py-28 relative">
+      <section className="py-10 sm:py-24 md:py-28 relative">
         <div className="container-custom">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-10 sm:mb-16">
-            <div className="space-y-3 sm:space-y-4">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-6 mb-6 sm:mb-16">
+            <div className="space-y-2.5 sm:space-y-4">
               <span className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full border border-teal-500/40 bg-teal-500/15 text-[#8B6B2E] dark:text-[#F3E5C3] text-[10px] sm:text-xs font-extrabold uppercase tracking-widest backdrop-blur-md shadow-[0_0_15px_rgba(243,229,195,0.2)]">
                 <span className="w-2 h-2 rounded-full bg-[#8B6B2E] dark:bg-[#F3E5C3] shadow-[0_0_8px_#E2C98A]" />
                 FULL STACK CAPABILITIES
@@ -287,20 +328,23 @@ export const Home: React.FC = () => {
               </h2>
             </div>
 
-            <Link
-              to="/services"
-              className="text-xs sm:text-sm font-extrabold text-[#0F4C5C] dark:text-[#4FD1C5] hover:underline flex items-center gap-1.5 shrink-0"
-            >
-              <span>View All 18 Service Pages</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+            <div className="flex items-center justify-between sm:justify-end gap-4">
+              <span className="sm:hidden text-[11px] font-bold text-[#4F686D] dark:text-[#94B0B3]">Swipe cards →</span>
+              <Link
+                to="/services"
+                className="text-xs sm:text-sm font-extrabold text-[#0F4C5C] dark:text-[#4FD1C5] hover:underline flex items-center gap-1.5 shrink-0"
+              >
+                <span>View All 18 Service Pages</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-3 -mx-4 px-4 no-scrollbar sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-8">
             {featuredServices.map((service) => (
               <div
                 key={service.id}
-                className="card bg-white dark:bg-[#102930] border border-stone-200 dark:border-[#1B3B44] hover:border-[#0F4C5C] dark:hover:border-[#4FD1C5]/40 flex flex-col justify-between group"
+                className="w-[82vw] max-w-[310px] shrink-0 snap-center sm:w-auto sm:max-w-none card bg-white dark:bg-[#102930] border border-stone-200 dark:border-[#1B3B44] hover:border-[#0F4C5C] dark:hover:border-[#4FD1C5]/40 flex flex-col justify-between group"
               >
                 <div>
                   <div className="flex items-center justify-between mb-6">
@@ -342,10 +386,10 @@ export const Home: React.FC = () => {
       </section>
 
       {/* 5. FEATURED PORTFOLIO CASE STUDIES */}
-      <section className="py-16 sm:py-24 md:py-28 relative">
+      <section className="py-10 sm:py-24 md:py-28 relative">
         <div className="container-custom">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-10 sm:mb-16">
-            <div className="space-y-3 sm:space-y-4">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-6 mb-6 sm:mb-16">
+            <div className="space-y-2.5 sm:space-y-4">
               <span className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full border border-[#E89973]/40 bg-[#E89973]/15 text-[#B8522E] dark:text-[#F5B89A] text-[10px] sm:text-xs font-extrabold uppercase tracking-widest backdrop-blur-md shadow-[0_0_15px_rgba(232,153,115,0.2)]">
                 <span className="w-2 h-2 rounded-full bg-[#E89973] shadow-[0_0_8px_#E89973]" />
                 PROVEN TRACK RECORD
@@ -356,20 +400,23 @@ export const Home: React.FC = () => {
               </h2>
             </div>
 
-            <Link
-              to="/portfolio"
-              className="text-xs sm:text-sm font-extrabold text-[#0F4C5C] dark:text-[#4FD1C5] hover:underline flex items-center gap-1.5 shrink-0"
-            >
-              <span>Explore All {PORTFOLIO_PROJECTS.length} Case Studies</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+            <div className="flex items-center justify-between sm:justify-end gap-4">
+              <span className="sm:hidden text-[11px] font-bold text-[#4F686D] dark:text-[#94B0B3]">Swipe cards →</span>
+              <Link
+                to="/portfolio"
+                className="text-xs sm:text-sm font-extrabold text-[#0F4C5C] dark:text-[#4FD1C5] hover:underline flex items-center gap-1.5 shrink-0"
+              >
+                <span>Explore All {PORTFOLIO_PROJECTS.length} Case Studies</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-3 -mx-4 px-4 no-scrollbar sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-1 md:grid-cols-2 sm:gap-8">
             {featuredProjects.map((project) => (
               <div
                 key={project.id}
-                className="card bg-white dark:bg-[#102930] border border-stone-200 dark:border-[#1B3B44] hover:border-[#0F4C5C] dark:hover:border-[#4FD1C5]/40 flex flex-col justify-between space-y-6 group"
+                className="w-[84vw] max-w-[330px] shrink-0 snap-center sm:w-auto sm:max-w-none card bg-white dark:bg-[#102930] border border-stone-200 dark:border-[#1B3B44] hover:border-[#0F4C5C] dark:hover:border-[#4FD1C5]/40 flex flex-col justify-between space-y-6 group"
               >
                 <div className="space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -406,9 +453,9 @@ export const Home: React.FC = () => {
       </section>
 
       {/* 6. AGILE METHODOLOGY */}
-      <section className="py-16 sm:py-24 md:py-28 relative">
+      <section className="py-10 sm:py-24 md:py-28 relative">
         <div className="container-custom">
-          <div className="text-center space-y-3 sm:space-y-4 max-w-3xl mx-auto mb-10 sm:mb-16">
+          <div className="text-center space-y-2.5 sm:space-y-4 max-w-3xl mx-auto mb-6 sm:mb-16">
             <span className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full border border-[#0F4C5C]/40 dark:border-[#4FD1C5]/40 bg-teal-500/15 text-[#0F4C5C] dark:text-[#4FD1C5] text-[10px] sm:text-xs font-extrabold uppercase tracking-widest backdrop-blur-md shadow-[0_0_15px_rgba(79,209,197,0.2)]">
               <span className="w-2 h-2 rounded-full bg-[#0F4C5C] dark:bg-[#4FD1C5] shadow-[0_0_8px_#4FD1C5]" />
               OUR AGILE PROCESS
@@ -417,16 +464,17 @@ export const Home: React.FC = () => {
             <h2 className="text-2xl sm:text-4xl md:text-5xl font-black text-[#0A1E22] dark:text-white font-heading">
               From Discovery to 95+ Speed Deployment
             </h2>
+            <span className="sm:hidden text-[11px] font-bold text-[#4F686D] dark:text-[#94B0B3] block">Swipe steps →</span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-3 -mx-4 px-4 no-scrollbar sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-6">
             {[
               { step: '01', title: 'Data Audit & Specs', desc: 'Requirements scoping, database schema mapping, and wireframe approval.' },
               { step: '02', title: 'Luxury UI/UX Blueprint', desc: 'Custom glassmorphism design system in Figma with zero templates.' },
               { step: '03', title: 'Next.js & BI Build', desc: 'TypeScript code, Power BI DAX modeling, and automated backend APIs.' },
               { step: '04', title: 'Launch & Growth', desc: '95+ speed score deployment, analytics tracking, and continuous scaling.' }
             ].map((item, idx) => (
-              <div key={idx} className="card bg-white dark:bg-[#102930] border border-stone-200 dark:border-[#1B3B44] hover:border-[#0F4C5C] dark:hover:border-[#4FD1C5]/40 space-y-3">
+              <div key={idx} className="w-[76vw] max-w-[280px] shrink-0 snap-center sm:w-auto sm:max-w-none card bg-white dark:bg-[#102930] border border-stone-200 dark:border-[#1B3B44] hover:border-[#0F4C5C] dark:hover:border-[#4FD1C5]/40 space-y-3">
                 <span className="text-3xl sm:text-4xl font-black text-[#0F4C5C] dark:text-[#4FD1C5] font-heading block">{item.step}</span>
                 <h4 className="text-base sm:text-lg font-black text-[#0A1E22] dark:text-white font-heading">{item.title}</h4>
                 <p className="text-xs text-[#1D353A] dark:text-[#E3E8E6] leading-relaxed font-semibold">{item.desc}</p>
@@ -437,15 +485,28 @@ export const Home: React.FC = () => {
       </section>
 
       {/* 7. INDUSTRIES SERVED */}
-      <section className="py-16 sm:py-24 relative">
+      <section className="py-10 sm:py-24 relative">
         <div className="container-custom">
-          <div className="text-center space-y-3 sm:space-y-4 max-w-3xl mx-auto mb-10 sm:mb-16">
+          <div className="text-center space-y-3 sm:space-y-4 max-w-3xl mx-auto mb-6 sm:mb-16">
             <h2 className="text-2xl sm:text-4xl font-black text-[#0A1E22] dark:text-white font-heading">
               Built for High-Growth Verticals
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          {/* Mobile Compact Pill Chips */}
+          <div className="flex sm:hidden flex-wrap justify-center gap-2">
+            {INDUSTRIES_SERVED.map((ind) => (
+              <span
+                key={ind.name}
+                className="px-3.5 py-2 rounded-full bg-white/95 dark:bg-[#102930]/95 border border-stone-200 dark:border-[#1B3B44] text-xs font-extrabold text-[#0A1E22] dark:text-[#F9F7F2] shadow-sm"
+              >
+                {ind.name}
+              </span>
+            ))}
+          </div>
+
+          {/* Tablet & Desktop Full Vertical Cards */}
+          <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {INDUSTRIES_SERVED.map((ind) => (
               <div key={ind.name} className="card bg-white dark:bg-[#102930] border border-stone-200 dark:border-[#1B3B44] hover:border-[#0F4C5C] dark:hover:border-[#4FD1C5]/40">
                 <h4 className="text-base sm:text-lg font-black text-[#0A1E22] dark:text-white font-heading mb-2">{ind.name}</h4>
@@ -457,9 +518,9 @@ export const Home: React.FC = () => {
       </section>
 
       {/* 8. CLIENT TESTIMONIALS */}
-      <section className="py-16 sm:py-24 md:py-28 relative">
+      <section className="py-10 sm:py-24 md:py-28 relative">
         <div className="container-custom">
-          <div className="text-center space-y-3 sm:space-y-4 max-w-3xl mx-auto mb-10 sm:mb-16">
+          <div className="text-center space-y-3 sm:space-y-4 max-w-3xl mx-auto mb-6 sm:mb-16">
             <span className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full border border-teal-500/40 bg-teal-500/15 text-[#8B6B2E] dark:text-[#F3E5C3] text-[10px] sm:text-xs font-extrabold uppercase tracking-widest backdrop-blur-md shadow-[0_0_15px_rgba(243,229,195,0.2)]">
               <span className="w-2 h-2 rounded-full bg-[#8B6B2E] dark:bg-[#F3E5C3] shadow-[0_0_8px_#E2C98A]" />
               CLIENT FEEDBACK
@@ -475,9 +536,9 @@ export const Home: React.FC = () => {
       </section>
 
       {/* 9. FAQ ACCORDION */}
-      <section className="py-16 sm:py-24 relative">
+      <section className="py-10 sm:py-24 relative">
         <div className="container-custom max-w-4xl">
-          <div className="text-center space-y-3 sm:space-y-4 max-w-3xl mx-auto mb-10 sm:mb-16">
+          <div className="text-center space-y-3 sm:space-y-4 max-w-3xl mx-auto mb-6 sm:mb-16">
             <h2 className="text-2xl sm:text-4xl font-black text-[#0A1E22] dark:text-white font-heading">
               Frequently Asked Questions
             </h2>
@@ -505,9 +566,9 @@ export const Home: React.FC = () => {
       </section>
 
       {/* 10. FINAL LEAD GEN CTA BANNER */}
-      <section className="py-16 sm:py-20 relative">
+      <section className="py-10 sm:py-20 relative">
         <div className="container-custom">
-          <div className="card bg-white dark:bg-[#102930] p-8 sm:p-16 border border-stone-200 dark:border-[#1B3B44] text-center relative overflow-hidden">
+          <div className="card bg-white dark:bg-[#102930] p-6 sm:p-16 border border-stone-200 dark:border-[#1B3B44] text-center relative overflow-hidden">
             <div className="absolute top-0 right-0 w-64 sm:w-96 h-64 sm:h-96 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
 
             <h2 className="text-2xl sm:text-4xl md:text-5xl font-black text-[#0A1E22] dark:text-white font-heading mb-4 max-w-3xl mx-auto">
